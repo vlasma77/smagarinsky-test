@@ -627,7 +627,27 @@
     if (container) container.innerHTML = "";
   }
 
-  window.onload = initArchive;
+  /* DIRECT_BOOK_OPEN_2433_7 */
+window.onload = function () {
+    initArchive();
+
+    const bookParam = getQueryParam("book");
+    if (bookParam === null || !/^\d+$/.test(bookParam)) return;
+
+    const id = getQueryParam("id");
+    const db = window.db || window.database;
+    const person = db && db[id];
+    if (!person) return;
+
+    const docs = (window.documentsIndex || {})[id] || [];
+    const bookIndex = Number(bookParam);
+    const item = docs[bookIndex];
+
+    if (!item || item.type !== "book") return;
+    if (!Array.isArray(item.pages) || item.pages.length === 0) return;
+
+    openReader(item.pages, folderForPaths(person, id));
+};
 </script>
 </body>
 </html>
