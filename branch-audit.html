@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Семейный аудит — Летопись поколений</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f3ed;color:#292929;margin:0}
+main{max-width:760px;margin:35px auto;padding:24px;background:white;border-radius:12px}
+h1{font-size:26px}
+input{margin:15px 0}
+#result{padding:15px;background:#f0f5f0;border-radius:8px;white-space:pre-line}
+.error{color:#a00000!important;background:#fff0f0!important}
+#peopleSection{margin-top:24px}
+#peopleList{display:grid;gap:8px}
+.personButton{width:100%;text-align:left;padding:12px;border:1px solid #ccc;border-radius:8px;background:white;cursor:pointer;font-size:15px}
+.personButton:hover,.personButton:focus{background:#eef4ec}
+.personButton.focusPerson{border:2px solid #8b5a2b}
+.personYears{display:block;color:#666;font-size:13px;margin-top:4px}
+#selectedPerson{font-weight:bold}
+#personCard{margin-top:24px;padding:20px;border:1px solid #d8d1c5;border-radius:12px;background:#faf8f3}
+#personCard[hidden]{display:none}
+.cardHeader{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+#cardPhoto{width:110px;height:110px;object-fit:cover;border-radius:50%;background:#e8e2d6}
+#cardName{margin:0;font-size:22px}
+#cardYears{margin:8px 0;color:#665b4c}
+.cardSection{margin-top:20px}
+.cardSection h3{font-size:17px;color:#77502b}
+#cardMilestones p,#cardLinks p{margin:8px 0}
+@media(max-width:480px){
+ main{margin:8px;padding:15px}
+ #personCard{padding:14px}
+ #cardPhoto{width:90px;height:90px}
+ #cardName{font-size:19px}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>🌳 Летопись поколений</h1>
+<h2>Проверка семейной ветви</h2>
+<p>Выберите полученный JSON-файл семейной ветви.</p>
+<input id="file" type="file" accept=".json,application/json">
+<div id="result" role="status" aria-live="polite">Ожидание файла…</div>
+<section id="peopleSection" hidden>
+<h2>Родственники в этой ветви</h2>
+<div id="peopleList"></div>
+<p id="selectedPerson" aria-live="polite"></p>
+</section>
+<section id="personCard" hidden aria-label="Карточка родственника">
+ <div class="cardHeader">
+  <img id="cardPhoto" alt="" hidden>
+  <div>
+   <h2 id="cardName"></h2>
+   <p id="cardYears"></p>
+  </div>
+ </div>
+ <div class="cardSection" id="cardBioSection" hidden>
+  <h3>Биография</h3>
+  <div id="cardBio"></div>
+ </div>
+ <div class="cardSection" id="cardMilestonesSection" hidden>
+  <h3>Основные сведения</h3>
+  <div id="cardMilestones"></div>
+ </div>
+ <div class="cardSection" id="cardFamilySection" hidden>
+  <h3>Семейная информация</h3>
+  <div id="cardFamily"></div>
+ </div>
+   <div class="cardSection" id="cardLinksSection" hidden>
+   <h3>Родственные связи</h3>
+   <div id="cardLinks"></div>
+  </div>
+  <div class="cardSection">
+   <button type="button" id="branchCorrectionButton">
+    ✏️ Предложить исправление
+   </button>
+  </div>
+ </section>
+</main>
+<script src="branch-person-card.js"></script>
+<script src="branch-correction.js"></script>
+<script>
+"use strict";
+const input=document.getElementById("file");
+const result=document.getElementById("result");
+
+async function loadBranch(file){
+ result.classList.remove("error");
+ result.textContent="Проверка файла…";
+
+ 
+ if(!file){
+  result.textContent="Файл не выбран.";
+  return;
+ }
+
+ try{
+  const data=JSON.parse(await file.text());
+
+  if(data?.format!=="smagarinsky-branch-audit"||
+     data.version!==1||
+     typeof data.focusPersonId!=="string"||
+     !data.persons||
+     typeof data.persons!=="object"||
+     Array.isArray(data.persons)||
+     !Object.prototype.hasOwnProperty.call(data.persons,data.focusPersonId)){
+   throw new Error("Неверный формат семейной ветви.");
+  }
+
+  const ids=Object.keys(data.persons);
+  const section=document.getElementById("peopleSection");
+  const list=document.getElementById("peopleList");
+  const selected=document.getElementById("selectedPerson");
+
+  list.replaceChildren();
+
+  for(const id of ids){
+   const person=data.persons[id];
+   const button=document.createElement("button");
+   button.type="button";
+   button.className="personButton";
+
+   if(id===data.focusPersonId){
+    button.classList.add("focusPerson");
+   }
+
+   const title=document.createElement("strong");
+   title.textContent=person?.name?.ru||person?.name?.en||id;
+
+   const years=document.createElement("span");
+   years.className="personYears";
+   years.textContent=person?.years||"Даты не указаны";
+
+   button.append(title,years);
+
+   button.addEventListener("click",()=>{
+ selected.textContent="Выбрана персона: "+title.textContent;
+ window.BranchPersonCard.show(data,id);
+
+ const correctionButton=document.getElementById("branchCorrectionButton");
+ correctionButton.onclick=()=>{
+  window.BranchCorrection.open(data,id);
+ };
+});
+   list.append(button);
+  }
+
+  section.hidden=false;
+
+  const focus=data.persons[data.focusPersonId];
+  const name=focus?.name?.ru||focus?.name?.en||data.focusPersonId;
+  selected.textContent="Центральная персона: "+name;
+
+  result.textContent=
+   "Пакет проверен.\n"+
+   "Центральная персона: "+name+"\n"+
+   "Количество персон: "+ids.length+"\n"+
+   "Внешние родительские связи: "+
+   (Array.isArray(data.externalParentIds)?data.externalParentIds.length:"не указаны");
+    // Открываем карточку персоны, указанной в ссылке
+   const requestedId = new URLSearchParams(
+     window.location.search
+   ).get("person");
+
+   if (
+     requestedId &&
+     Object.prototype.hasOwnProperty.call(data.persons, requestedId)
+   ) {
+     const requestedIndex = ids.indexOf(requestedId);
+     const requestedButton = list.children[requestedIndex];
+
+     if (requestedButton) {
+       requestedButton.click();
+     }
+   }
+  }catch(error){
+  document.getElementById("peopleSection").hidden=true;
+ result.classList.add("error");
+  result.textContent="Ошибка: "+error.message;
+ }
+}
+input.addEventListener("change", () => {
+  loadBranch(input.files?.[0]);
+});
+// Автоматическая загрузка тестовой семейной ветви
+(async function autoLoadBranch() {
+  try {
+    const response = await fetch(
+      "./smagarinsky-branch-person_fira_1927.json",
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    const blob = await response.blob();
+    const file = new File(
+      [blob],
+      "smagarinsky-branch-person_fira_1927.json",
+      { type: "application/json" }
+    );
+
+    await loadBranch(file);
+  } catch (error) {
+    console.error("Автоматическая загрузка не удалась:", error);
+  }
+})();
+</script>
+</body>
+</html>

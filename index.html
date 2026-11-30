@@ -1,0 +1,1130 @@
+<!doctype html><html lang="ru"><head><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ctext%20x%3D%2232%22%20y%3D%2248%22%20font-size%3D%2248%22%20text-anchor%3D%22middle%22%3E%F0%9F%8C%B3%3C%2Ftext%3E%3C%2Fsvg%3E"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Летопись поколений — 2.8.0 DEV</title><style>
+:root{font-family:system-ui,Segoe UI,sans-serif;background:#101827;color:#eef3ff}*{box-sizing:border-box}body{margin:0}header{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:11px 14px;background:#1b2941;border-bottom:1px solid #52617a}h1{font-size:18px;margin:0;flex:1;min-width:200px}button,input,select,textarea{border:1px solid #687b99;background:#2a3d59;color:#fff;border-radius:8px;padding:9px;font:inherit}button{cursor:pointer}button:hover{background:#3a5379}input{width:min(320px,90vw)}#app{display:grid;grid-template-columns:minmax(0,1fr) 360px;height:calc(100dvh - 68px);min-height:450px}#stage{position:relative;overflow:hidden;background:radial-gradient(circle,#273751,#101827)}svg{width:100%;height:100%;touch-action:none}.link{fill:none;stroke:#9db1cb;stroke-width:2.1;opacity:.85}.marriage{stroke:#d8ad76;stroke-dasharray:5 4}.person{cursor:pointer}.person rect{stroke-width:3}.person text{pointer-events:none;fill:white;font-size:12px}.person.selected rect{stroke:#ffe27a!important;stroke-width:4}#panel.closed{display:none}#app.panel-closed{grid-template-columns:minmax(0,1fr)}#panel{padding:15px 18px;background:#1a273d;border-left:1px solid #4d5c75;overflow:auto}#panel h2{font-size:19px;margin:9px 0 12px}#panel img{display:block;max-width:100%;max-height:190px;border-radius:10px;object-fit:contain;margin:12px auto}#panel dt{font-size:12px;color:#aebfd8;margin-top:11px}#panel dd{margin:2px 0;overflow-wrap:anywhere}#panel a{color:#add1ff}.muted{font-size:13px;color:#bdc8dc}.bar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.hint{position:absolute;bottom:10px;left:10px;background:#17243de8;padding:7px 10px;border-radius:8px;font-size:12px}#results{display:none;position:absolute;z-index:3;left:10px;top:10px;width:min(360px,calc(100% - 20px));max-height:260px;overflow:auto;background:#253650;box-shadow:0 8px 25px #0009}#results button{display:block;width:100%;text-align:left;border:0;border-radius:0;background:transparent}#results button:hover{background:#395578}#directoryPanel{position:fixed;inset:5vh 6vw;z-index:10;background:#1a273d;border:1px solid #7891b2;border-radius:12px;display:none;padding:18px;box-shadow:0 12px 60px #000b;overflow:auto}#directoryPanel.open{display:block}#editorOverlay{position:fixed;inset:0;z-index:30;background:#08111ddd;display:none;align-items:center;justify-content:center;padding:14px}#editorOverlay.open{display:flex}#editor{background:#1a273d;border:1px solid #8ba3c4;border-radius:14px;width:min(920px,100%);max-height:94dvh;overflow:auto;padding:18px;box-shadow:0 15px 65px #000b}#editorGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#editor label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:#d2def2}#editor input,#editor select,#editor textarea{width:100%;max-width:none;background:#263953}#editor textarea{min-height:65px;resize:vertical}#editor .wide{grid-column:1/-1}#editor .help{color:#b7c8df;font-size:12px}#editorMessage{color:#ffb7a8;font-size:13px;white-space:pre-wrap}#editor .danger{border-color:#e69e83;color:#ffe1d7}@media(max-width:650px){#editorGrid{grid-template-columns:1fr}}#directoryItems{columns:3;column-width:220px}#directoryItems button{display:block;text-align:left;margin:4px 0}#directoryItems .directory-row{display:flex;align-items:center;gap:4px;break-inside:avoid}#directoryItems .directory-row button:first-child{flex:1;min-width:0}#directoryItems .directory-row button:last-child{flex:none;padding:8px}.branch-toggle{cursor:pointer}.branch-toggle text{font-size:18px;fill:#8ce79e;pointer-events:all}.doc{display:block;padding:8px 0;border-bottom:1px solid #34445f}.small{font-size:12px;color:#c1cce0}#status{font-size:12px;color:#b9c6da}@media(max-width:800px){#app{display:block;height:auto}#stage{height:60dvh;min-height:360px}#panel{border-left:0;border-top:1px solid #52617a;min-height:250px}header h1{flex-basis:100%}}
+.relation-current{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}.relation-chip{display:inline-flex;align-items:center;gap:8px;background:#355272;border:1px solid #7994b3;border-radius:7px;padding:4px 8px;color:white}.relation-chip button{width:auto;padding:2px 7px}.relation-results{max-height:190px;overflow:auto;margin:5px 0}.relation-result{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #506079;padding:5px}.relation-result button{width:auto;flex-shrink:0}.relation-widget>input{width:100%;box-sizing:border-box}#kinshipOverlay{position:fixed;inset:0;z-index:40;background:#08111ddd;display:none;align-items:center;justify-content:center;padding:14px}#kinshipOverlay.open{display:flex}#kinshipDialog{background:#1a273d;border:1px solid #8ba3c4;border-radius:14px;width:min(760px,100%);max-height:94dvh;overflow:auto;padding:18px;box-shadow:0 15px 65px #000b}#kinshipDialog label{display:block;margin:14px 0 6px}#kinshipDialog input,#kinshipDialog select{width:100%;box-sizing:border-box;padding:9px}#kinshipResults{margin-top:18px}#kinshipDialog{position:relative;padding-top:42px}#kinshipClose{position:absolute;top:10px;right:10px;width:32px;height:32px;min-width:32px;padding:0;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;border:1px solid #8ba3c4;border-radius:8px;background:#263954;color:#fff;cursor:pointer}#kinshipClose:hover{background:#395575}#search::placeholder{color:#ffffff;opacity:1}
+@media(max-width:800px){
+header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;padding:7px 9px;align-items:center}
+header h1{grid-column:1;grid-row:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header h1 small{display:none}
+header #lang{grid-column:2;grid-row:1;width:auto;padding:6px}
+header #mobileMenuToggle{display:block!important;grid-column:3;grid-row:1;padding:5px 11px;font-size:20px;line-height:1.3}
+header #search{grid-column:1/-1;grid-row:2;width:100%;max-width:none;padding:7px 10px;font-size:14px}
+}@media(max-width:800px){
+header #mobileMenu[hidden]{display:none!important}
+header #mobileMenu:not([hidden]){grid-column:1/-1;grid-row:3;display:flex;flex-direction:column;gap:6px;padding:8px;background:#223550;border:1px solid #52617a;border-radius:9px}
+header #mobileMenu button{width:100%;text-align:left;padding:9px 12px;font-size:14px}
+header #mobileMenu .mobile-zoom-controls{display:flex;gap:6px}
+header #mobileMenu .mobile-zoom-controls button{flex:1;text-align:center}
+header #mobileMenu #status{font-size:12px;padding:4px 6px}
+}@media(max-width:800px){#stage .hint{display:none!important}}@media(max-width:800px){#stage{height:calc(100dvh - 100px);min-height:360px}}</style><style>/* PUBLIC_READONLY_2411 */#addPerson,#exportDatabase,#exportJson,#importJson,#editorOverlay{display:none!important}#directoryItems .directory-row button:last-child:not(:first-child){display:none!important}</style></head><body><header><h1>🌳 Летопись поколений <small>2.8.0 DEV · тестовая версия</small></h1><input id="search" placeholder="Поиск родственника…" aria-label="Поиск"><button id="mobileMenuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu" style="display:none">☰</button><select id="lang"><option value="ru">RU</option><option value="en">EN</option></select><button id="directory">📋 Фамильный список персон</button><button id="kinshipButton" type="button">🔗 Родственные связи</button><button id="back">↶ К дереву</button><button id="plus">＋</button><button id="minus">－</button><button id="fit">⤢</button><span id="status"></span><div id="mobileMenu" hidden></div></header><div id="app" class="panel-closed"><section id="stage"><div id="results"></div><svg id="svg" aria-label="Семейное дерево"></svg><div class="hint">Три поколения: родители, персона, дети · 🌲 раскрывает следующее поколение</div></section><aside id="panel" class="closed"></aside></div><div id="directoryPanel" role="dialog" aria-label="Family directory"><div class="bar"><h2 id="directoryTitle" style="flex:1;margin:0">Фамильный список персон</h2><button id="directoryClose">✕</button></div><input id="directorySearch" placeholder="Фильтр по имени или фамилии" style="margin-bottom:12px"><div class="bar"><button id="addPerson" type="button">＋ Добавить персону</button><button id="exportDatabase">⬇ Скачать обновлённую базу (database.js)</button><button id="exportJson">⬇ Резервная копия JSON</button><button id="importJson" type="button">⬆ Подготовить восстановление JSON</button><input id="importJsonFile" type="file" accept=".json,application/json" hidden></div><div id="directoryItems"></div></div><div id="editorOverlay" role="dialog" aria-modal="true" aria-labelledby="editorTitle"><div id="editor"><div class="bar"><h2 id="editorTitle" style="flex:1;margin:0">Редактирование персоны</h2><button id="editorClose" type="button">✕ Закрыть</button></div><p class="help">Изменения сохраняются в этом браузере. Для переноса на сайт скачайте обновлённую базу database.js. Исходный файл на сайте не изменяется.</p><form id="editorForm"><div id="editorGrid"></div><p id="editorMessage" role="alert"></p><div class="bar"><button type="submit">✓ Сохранить изменения</button><button type="button" id="editorDelete" class="danger">🗑 Удалить персону</button><button type="button" id="editorReset" class="danger">↶ Восстановить исходную запись</button><button type="button" id="editorCancel">Отмена</button></div></form></div></div><div id="kinshipOverlay" role="dialog" aria-modal="true" aria-labelledby="kinshipTitle"><div id="kinshipDialog"><div class="bar"><h2 id="kinshipTitle">Родственные связи</h2><button id="kinshipClose" type="button" title="Закрыть / Close" aria-label="Закрыть / Close">✕</button></div><label for="kinshipPerson1">Первая персона</label><input id="kinshipPerson1" type="text" autocomplete="off" placeholder="Начните вводить имя"><div id="kinshipSuggestions1"></div><label for="kinshipPerson2">Вторая персона</label><input id="kinshipPerson2" type="text" autocomplete="off" placeholder="Начните вводить имя"><div id="kinshipSuggestions2"></div><label for="kinshipMode">Режим поиска</label><select id="kinshipMode"><option value="blood">Только кровное родство</option><option value="all">Все связи, включая браки</option></select><div class="bar"><button id="kinshipFind" type="button">Найти связь</button></div><div id="kinshipResults" aria-live="polite"></div></div></div><script src="database.js"></script><script src="family-union-routing.js"></script><script src="kinship.js"></script><script src="kinship-search.js"></script><script src="kinship-i18n.js"></script><script src="kinship-autocomplete.js"></script><script src="kinship-tree-diagram.js"></script><script src="kinship-results.js"></script><script src="kinship-relationship.js"></script>
+<script src="kinship-status.js"></script>
+<script src="family-navigation-history.js"></script><script src="kinship-graph.js"></script><script src="kinship-ui.js"></script><script src="documents-index.js"></script><script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script><script>
+(()=>{'use strict';const db=window.db||{},docs=window.documentsIndex||{},$=id=>document.getElementById(id);
+// Duplicate consolidation in the VIEW only; original database.js is untouched.
+const alias={'person_feyga_1800':'person_feyga_1794'};
+const canonical=id=>alias[id]||id;
+const ids=Object.keys(db).filter(id=>!alias[id]);
+for(const id of ids){const l=db[id]?.links;if(!l)continue;if(l.spouse)l.spouse=canonical(l.spouse);if(Array.isArray(l.spouses))l.spouses=[...new Set(l.spouses.map(canonical))];if(Array.isArray(l.parents))l.parents=[...new Set(l.parents.map(x=>x?canonical(x):x))];}
+const originalDb=JSON.parse(JSON.stringify(db));
+const editsKey='smagarinsky-2.7.5-person-edits';let personEdits={};
+/* PUBLIC_READONLY: person edits loading disabled */
+for(const [id,patch] of Object.entries(personEdits)){if(patch===null){delete db[id];continue}if(patch&&typeof patch==='object'){db[id]={...(db[id]||{}),...patch}}}
+ids.splice(0,ids.length,...Object.keys(db).filter(id=>!alias[id]));
+const overridesKey='smagarinsky-2.6-surnames';let surnameOverrides={};/* PUBLIC_READONLY: surname overrides loading disabled */
+let lang=(()=>{try{const v=localStorage.getItem('smagarinsky-language');return v==='en'?'en':'ru'}catch(e){return 'ru'}})(),lastFocus=null,center=db.person_vulf_1898?'person_vulf_1898':ids[0],selected=center,history=[];const name=id=>db[id]?.name?.[lang]||db[id]?.name?.ru||id;const translated=obj=>lang==='en'?(obj?.en?.trim()||((obj?.ru||'')?'[RU] '+obj.ru:'')):(obj?.ru||obj?.en||'');const parents=id=>(db[id]?.links?.parents||[]).filter(x=>db[x]);const spouse=id=>{const found=new Set();const links=db[id]?.links||{};for(const x of [links.spouse,...(Array.isArray(links.spouses)?links.spouses:[])])if(x&&db[x]&&x!==id)found.add(x);for(const k of ids){const l=db[k]?.links||{};if(l.spouse===id||(Array.isArray(l.spouses)&&l.spouses.includes(id)))found.add(k)}return [...found]};const children=id=>ids.filter(k=>parents(k).includes(id));const svg=d3.select('#svg'),root=svg.append('g'),linkG=root.append('g'),nodeG=root.append('g');const zoom=d3.zoom().scaleExtent([.15,2.7]).on('zoom',e=>root.attr('transform',e.transform));svg.call(zoom);function fit(){const bb=root.node().getBBox(),w=$('stage').clientWidth,h=$('stage').clientHeight;if(!bb.width||!bb.height)return;const baseScale=Math.min(1.05,Math.max(.72,.88*Math.min(w/bb.width,h/bb.height)));const scale=window.matchMedia("(max-width:800px)").matches?baseScale*.85:baseScale; svg.transition().duration(350).call(zoom.transform,d3.zoomIdentity.translate(w/2-(bb.x+bb.width/2)*scale,h/2-(bb.y+bb.height/2)*scale).scale(scale));}
+const collapsed=new Set(),expanded=new Set(),navigationPath=new Set();
+function branch(id){
+ // Descendants are reached only through explicit child.links.parents.
+ const visible=new Set([id]),queue=[[id,0]],collapsedParents=new Set();
+ // Default: focus, its parents and its children (three generations).
+ // An explicitly expanded person may reveal one additional generation.
+ while(queue.length){const [who,level]=queue.shift();
+  if(collapsed.has(who)||(level>=1&&!expanded.has(who))){if(collapsed.has(who))collapsedParents.add(who);continue;}
+  for(const child of children(who))if(!visible.has(child)){visible.add(child);queue.push([child,level+1]);}
+ }
+ // Include partners of the displayed descendants, but never infer parenthood from marriage.
+ for(const who of navigationPath)if(db[who])visible.add(who);
+ for(const who of [...visible])for(const partner of spouse(who))visible.add(partner);
+ // Show the actual parents of the focus person and their partners.
+ for(const parent of parents(id)){visible.add(parent);for(const partner of spouse(parent))visible.add(partner)}
+ // Parent constraints are the sole source of generational placement.
+ // Spouse relationships influence horizontal proximity, not the generation number.
+ const depth=new Map([[id,0]]);
+ for(const parent of parents(id))depth.set(parent,-1);
+  for(let iteration=0;iteration<visible.size;iteration++){let changed=false;for(const child of visible){if(!depth.has(child))continue;for(const parent of parents(child)){if(!visible.has(parent)||depth.has(parent))continue;depth.set(parent,depth.get(child)-1);changed=true}}if(!changed)break;}
+ for(let iteration=0;iteration<visible.size+2;iteration++){
+  let changed=false;
+  for(const child of visible){const pp=parents(child).filter(x=>visible.has(x));if(!pp.length)continue;
+   const levels=pp.map(x=>depth.get(x)).filter(x=>x!==undefined);
+   if(!levels.length)continue;
+   const desired=Math.max(...levels)+1;
+   if(child===id)continue;
+   if(depth.get(child)===undefined||depth.get(child)<desired){depth.set(child,desired);changed=true}
+  }
+  if(!changed)break;
+ }
+ // Place partners without parent information beside their spouse, provided this does not
+ // violate an existing parent-child relationship.
+ for(let pass=0;pass<3;pass++)for(const who of visible)if(!depth.has(who)){
+  const known=spouse(who).filter(x=>visible.has(x)&&depth.has(x));
+  if(known.length)depth.set(who,depth.get(known[0]));
+ }
+ for(const who of visible)if(!depth.has(who))depth.set(who,0);
+ return {visible,depth,collapsedParents};
+}
+function navigationDepth(visible,focus){
+ const depth=new Map([[focus,0]]);
+ const spousePairs=[];
+ for(const who of visible)for(const partner of spouse(who))if(visible.has(partner))spousePairs.push([who,partner]);
+ for(let pass=0;pass<visible.size*3;pass++){
+  let changed=false;
+  for(const child of visible)if(depth.has(child)){
+   for(const parent of parents(child))if(visible.has(parent)&&!depth.has(parent)){
+    depth.set(parent,depth.get(child)-1);changed=true;
+   }
+  }
+  for(const child of visible)if(!depth.has(child)){
+   const known=parents(child).filter(p=>visible.has(p)&&depth.has(p));
+   if(known.length){depth.set(child,Math.max(...known.map(p=>depth.get(p)))+1);changed=true;}
+  }
+  for(const [a,b] of spousePairs){
+   if(depth.has(a)&&!depth.has(b)){depth.set(b,depth.get(a));changed=true;}
+   else if(depth.has(b)&&!depth.has(a)){depth.set(a,depth.get(b));changed=true;}
+  }
+  if(!changed)break;
+ }
+ return depth;
+}
+function render(keepView=false){
+ const result=branch(center),visible=result.visible,depth=navigationPath.size?navigationDepth(visible,center):result.depth,rows=new Map();
+ for(const id of visible){const level=depth.get(id);if(!rows.has(level))rows.set(level,[]);rows.get(level).push(id)}
+ const pos=new Map(),spacing=248,height=190,halfW=96,halfH=34;
+ const levels=[...rows.keys()].sort((a,b)=>a-b);
+ // Family units are pairs of actual spouses, not arbitrary people on the same row.
+ // Each person has exactly one visual card, even if there are multiple marriages.
+ const unitsByLevel=new Map(),unitOf=new Map();
+ for(const level of levels){
+  const members=rows.get(level),remaining=new Set(members),units=[];
+  for(const id of members){
+   if(!remaining.has(id))continue;
+   remaining.delete(id);
+   const people=[id],queue=[id];
+   while(queue.length){
+    const current=queue.shift();
+    for(const partner of spouse(current)){
+     if(!remaining.has(partner)||depth.get(partner)!==level)continue;
+     remaining.delete(partner);people.push(partner);queue.push(partner);
+    }
+   }
+   const unit={people,level,x:0,width:(people.length-1)*spacing};units.push(unit);
+   for(const p of people)unitOf.set(p,unit);
+  }
+  unitsByLevel.set(level,units);
+ }
+ // Recursively order sibling families. Descendant spans reserve horizontal space
+ // for a whole nuclear family before placing the next branch.
+ const descendants=new Map();
+ const getDesc=(unit,seen=new Set())=>{
+  if(descendants.has(unit))return descendants.get(unit);
+  if(seen.has(unit))return 1;
+  seen.add(unit);
+  const childUnits=[...new Set(unit.people.flatMap(p=>children(p)).filter(c=>unitOf.has(c)&&unitOf.get(c).level>unit.level).map(c=>unitOf.get(c)))];
+  const weight=Math.max(unit.people.length,childUnits.reduce((sum,u)=>sum+getDesc(u,new Set(seen)),0));
+  descendants.set(unit,weight);return weight;
+ };
+ for(const units of unitsByLevel.values())for(const u of units)getDesc(u);
+ // Assign each level in the order of its actual parents; unrelated spouse
+ // groups never get inserted into a sibling set.
+ for(const level of levels){
+  const units=unitsByLevel.get(level);
+  const parentAnchor=u=>{
+   const pp=[...new Set(u.people.flatMap(p=>parents(p)).filter(p=>pos.has(p)))];
+   return pp.length?pp.reduce((sum,p)=>sum+pos.get(p).x,0)/pp.length:null;
+  };
+  units.sort((a,b)=>{
+   const aa=parentAnchor(a),bb=parentAnchor(b);
+   if(aa!==null&&bb!==null)return aa-bb;
+   if(aa!==null)return -1;if(bb!==null)return 1;
+   return name(a.people[0]).localeCompare(name(b.people[0]),lang);
+  });
+  let cursor=0;
+  for(const u of units){
+   const desired=parentAnchor(u);
+   const blockWidth=Math.max(u.width,(getDesc(u)-1)*spacing);
+   const start=Math.max(cursor,desired===null?cursor:desired-blockWidth/2);
+   u.x=start+blockWidth/2;
+   cursor=start+blockWidth+spacing;
+   u.people.forEach((id,i)=>pos.set(id,{x:u.x+(i-(u.people.length-1)/2)*spacing,y:level*height}));
+  }
+  // Center row over the preceding row; only translation, never reordering.
+  const anchors=units.map(parentAnchor).filter(x=>x!==null);
+  if(anchors.length){const mean=anchors.reduce((a,b)=>a+b,0)/anchors.length;
+   const actual=units.filter(u=>parentAnchor(u)!==null).reduce((a,u)=>a+u.x,0)/anchors.length;
+   const shift=mean-actual;
+   for(const u of units){u.x+=shift;for(const id of u.people)pos.get(id).x+=shift}
+  }
+ }
+ // Bottom-up alignment: move a complete upper row toward its descendants,
+ // without disturbing the order of siblings or the relative spouse positions.
+ for(let k=levels.length-2;k>=0;k--){
+  const units=unitsByLevel.get(levels[k]);
+  const targets=[];
+  for(const u of units){
+   const childIds=[...new Set(u.people.flatMap(p=>children(p)).filter(c=>pos.has(c)&&pos.get(c).y>levels[k]*height))];
+   if(childIds.length){const xs=childIds.map(c=>pos.get(c).x);targets.push({u,target:(Math.min(...xs)+Math.max(...xs))/2})}
+  }
+  if(targets.length){
+   const offset=targets.reduce((sum,{u,target})=>sum+target-u.x,0)/targets.length;
+   for(const u of units){u.x+=offset;for(const id of u.people)pos.get(id).x+=offset}
+  }
+ }
+ // Adapt vertical generation gaps to multi-spouse routing lanes.
+ const adaptiveGaps=new Map();
+ for(const level of levels)adaptiveGaps.set(level,height);
+ for(const level of levels){
+  const units=unitsByLevel.get(level)||[];
+  for(const unit of units){
+   for(const id of unit.people){
+    const partners=spouse(id).filter(p=>pos.has(p)&&pos.get(p).y===pos.get(id).y);
+    if(partners.length<2)continue;
+    const routes=window.FamilyUnionRouting.routeMultipleUnions(
+     pos.get(id),partners.map(p=>pos.get(p)),{halfW,halfH}
+    );
+    if(!routes.routes.length)continue;
+    const highest=Math.max(...routes.routes.map(r=>r.anchor.y));
+    const required=Math.max(height,highest-pos.get(id).y+50+halfH+16);
+    adaptiveGaps.set(level,Math.max(adaptiveGaps.get(level),required));
+   }
+  }
+ }
+ if(levels.length){
+  const minLevel=Math.min(...levels),maxLevel=Math.max(...levels);
+  const levelY=new Map();
+  let currentY=minLevel*height;
+  for(let level=minLevel;level<=maxLevel;level++){
+   levelY.set(level,currentY);
+   currentY+=adaptiveGaps.get(level)??height;
+  }
+  for(const [id,p] of pos)p.y=levelY.get(depth.get(id));
+ } // Experimental family-union routing; legacy mode remains active.
+ const USE_NEW_UNION_ROUTING=true;
+ const paths=[];
+ if(USE_NEW_UNION_ROUTING){
+  if(!window.FamilyUnionRouting)throw new Error('FamilyUnionRouting module unavailable');
+   // Experimental marriage routing; child routing follows separately.
+ const routing=window.FamilyUnionRouting;
+ const unions=routing.buildUnions(db);
+ const drawnUnions=new Set();
+ const multiUnionRoutes=new Map();
+ const partnersByPerson=new Map();
+ for(const union of unions){
+  if(!union.married || union.parents.length!==2)continue;
+  const [aId,bId]=union.parents;
+  if(!pos.has(aId)||!pos.has(bId))continue;
+  if(pos.get(aId).y!==pos.get(bId).y)continue;
+  for(const [id,partner] of [[aId,bId],[bId,aId]]){
+   if(!partnersByPerson.has(id))partnersByPerson.set(id,new Set());
+   partnersByPerson.get(id).add(partner);
+  }
+ }
+ const multiPeople=[...partnersByPerson.entries()]
+  .filter(([,partners])=>partners.size>1)
+  .sort((a,b)=>b[1].size-a[1].size);
+ const coveredUnions=new Set();
+ for(const [id,partnerSet] of multiPeople){
+  const partners=[...partnerSet].filter(p=>
+   !coveredUnions.has([id,p].sort().join('|'))
+  );
+  if(partners.length<2)continue;
+  const result=routing.routeMultipleUnions(
+   pos.get(id),partners.map(p=>pos.get(p)),{halfW,halfH}
+  );
+  for(const route of result.paths){
+   if(route&&route.d)paths.push({d:route.d,type:'marriage'});
+  }
+  for(const partner of partners){
+   const target=pos.get(partner);
+   const matches=result.routes.filter(r=>
+    r.partner?.x===target.x && r.partner?.y===target.y
+   );
+   if(matches.length!==1)throw new Error('Ambiguous multiple-union route: '+id+' / '+partner);
+   const key=[id,partner].sort().join('|');
+   multiUnionRoutes.set(key,matches[0]);
+   coveredUnions.add(key);
+  }
+ }
+ for(const union of unions){
+  if(!union.married || union.parents.length!==2)continue;
+  const [aId,bId]=union.parents;
+  if(!pos.has(aId)||!pos.has(bId))continue;
+  const a=pos.get(aId),b=pos.get(bId);
+  if(a.y!==b.y)continue;
+  const key=[aId,bId].sort().join('|');
+  if(coveredUnions.has(key)||drawnUnions.has(key))continue;
+  drawnUnions.add(key);
+  const route=routing.routeUnion(a,b,{halfW,halfH});
+  if(route&&route.d)paths.push({d:route.d,type:'marriage'});
+ }// Experimental parent routing for visible parent-child groups.
+  const experimentalFamilies=new Map();
+  for(const child of visible){
+   if(!pos.has(child))continue;
+   const pp=parents(child).filter(p=>pos.has(p)&&pos.get(p).y<pos.get(child).y);
+   if(!pp.length)continue;
+   const key=pp.slice().sort().join('|');
+   if(!experimentalFamilies.has(key))experimentalFamilies.set(key,{pp,kids:[]});
+   experimentalFamilies.get(key).kids.push(child);
+  }
+  for(const {pp,kids} of experimentalFamilies.values()){
+   const ppPos=pp.map(id=>pos.get(id));
+   const cp=kids.map(id=>pos.get(id));
+   let unionRoute;
+   if(ppPos.length===2){
+    const unionKey=pp.slice().sort().join('|');
+     unionRoute=multiUnionRoutes.get(unionKey) || routing.routeUnion(ppPos[0],ppPos[1],{halfW,halfH});
+   }else{
+    const p=ppPos[0];
+    unionRoute={type:'single-parent',anchor:{x:p.x,y:p.y+halfH}};
+   }
+   const childRoutes=routing.routeChildren(unionRoute,cp,{halfW,halfH});
+   for(const route of childRoutes){
+    if(route&&route.d)paths.push({d:route.d,type:'parent'});
+   }
+  }
+ }else{
+ const families=new Map();
+ for(const child of visible){
+  const pp=parents(child).filter(p=>pos.has(p)&&pos.get(p).y<pos.get(child).y);
+  if(!pp.length)continue;
+  const key=pp.slice().sort().join('|');
+  if(!families.has(key))families.set(key,{pp,kids:[]});
+  families.get(key).kids.push(child);
+ }
+ // A single family junction is placed between the actual parents. One trunk
+ // leaves that junction, then splits into the verified children of this union.
+ for(const {pp,kids} of families.values()){
+  const ppPos=pp.map(p=>pos.get(p)),cp=kids.map(c=>pos.get(c));
+  const top=Math.max(...ppPos.map(p=>p.y+halfH));
+  const bottom=Math.min(...cp.map(c=>c.y-halfH));
+  if(bottom<=top)continue;
+  const busY=top+(bottom-top)*.57;
+  const parentX=ppPos.reduce((sum,p)=>sum+p.x,0)/ppPos.length;
+  if(ppPos.length===1){
+   paths.push({d:`M${parentX},${top} V${busY}`,type:'parent'});
+  }else{
+   // Parent cards must belong to the same union. Their midpoint is the only
+   // origin for the children's trunk (no dangling stem beneath each parent).
+   const joinY=ppPos[0].y;
+   const left=Math.min(...ppPos.map(p=>p.x)),right=Math.max(...ppPos.map(p=>p.x));
+   // Spouse connector is drawn separately below; trunk starts at its midpoint.
+   paths.push({d:`M${parentX},${joinY} V${busY}`,type:'parent'});
+  }
+  const allX=[parentX,...cp.map(c=>c.x)];
+  paths.push({d:`M${Math.min(...allX)},${busY} H${Math.max(...allX)}`,type:'parent'});
+  for(const c of cp)paths.push({d:`M${c.x},${busY} V${c.y-halfH}`,type:'parent'});
+ }
+ const drawn=new Set();
+ for(const id of visible)for(const sp of spouse(id)){
+  if(!pos.has(sp)||pos.get(id).y!==pos.get(sp).y)continue;
+  const key=[id,sp].sort().join('|');if(drawn.has(key))continue;drawn.add(key);
+  const a=pos.get(id),b=pos.get(sp),left=a.x<b.x?a:b,right=a.x<b.x?b:a;
+  if(right.x-left.x>=2*halfW)paths.push({d:`M${left.x+halfW},${left.y} H${right.x-halfW}`,type:'marriage'});
+ }
+  }
+ linkG.selectAll('path').data(paths).join('path').attr('class',d=>'link '+(d.type==='marriage'?'marriage':'')).attr('d',d=>d.d);
+ const nodes=[...pos].map(([id,p])=>({id,...p}));const n=nodeG.selectAll('g.person').data(nodes,d=>d.id).join(enter=>{const g=enter.append('g').attr('class','person').attr('tabindex',0).attr('role','button');g.append('rect').attr('x',-96).attr('y',-34).attr('width',192).attr('height',68).attr('rx',10);g.append('image').attr('x',-89).attr('y',-24).attr('width',48).attr('height',48).attr('preserveAspectRatio','xMidYMid slice').attr('pointer-events','none');g.append('text').attr('text-anchor','middle');g.append('title');g.append('g').attr('class','branch-toggle').append('text').attr('x',85).attr('y',-20).attr('text-anchor','middle');return g});
+ n.attr('transform',d=>`translate(${d.x},${d.y})`).classed('selected',d=>d.id===selected).on('click',(e,d)=>choose(d.id)).on('keydown',(e,d)=>{if(e.key==='Enter')choose(d.id)});
+ n.select('rect').attr('fill',d=>(db[d.id].isDeceased===true || /[-–—]\s*(?:\d{1,2}\.\d{1,2}\.)?\d{4}\s*$|[-–—]\s*\?\s*$/.test(db[d.id].years||''))?'#49515d':db[d.id].gender==='female'?'#884f78':'#346b85').attr('stroke',d=>(db[d.id].isDeceased===true || /[-–—]\s*(?:\d{1,2}\.\d{1,2}\.)?\d{4}\s*$|[-–—]\s*\?\s*$/.test(db[d.id].years||''))?'#1c2028':db[d.id].gender==='female'?'#f3a9d0':'#8dcaff');
+ n.select('image').attr('href',d=>db[d.id].mainPhoto|| (db[d.id].gender==='female'?'assets/female.svg':'assets/male.svg')).style('display','block');
+ n.select('text').attr('transform','translate(22,0)').each(function(d){const t=d3.select(this);t.selectAll('*').remove();let words=name(d.id).split(/\s+/),lines=[],line='';for(const word of words){if((line+' '+word).length>20&&line){lines.push(line);line=word}else line+=(line?' ':'')+word}if(line)lines.push(line);lines.slice(0,3).forEach((v,i)=>t.append('tspan').attr('x',0).attr('y',-11+i*15).text(v))});
+ n.select('title').text(d=>name(d.id));n.select('.branch-toggle').style('display',d=>children(d.id).length?'block':'none').on('click',(e,d)=>{e.stopPropagation();if(d.id===center){if(collapsed.has(d.id))collapsed.delete(d.id);else collapsed.add(d.id)}else if(expanded.has(d.id)){expanded.delete(d.id);collapsed.add(d.id)}else{expanded.add(d.id);collapsed.delete(d.id)}render(true)});n.select('.branch-toggle text').text(d=>expanded.has(d.id)?'🌳':'🌲');
+ $('status').textContent=(`${ids.length} ${lang==='en'?'people':'персон'} · ${nodes.length} ${lang==='en'?'visible':'на схеме'}`);
+ if(!keepView)fit();if(!$('panel').classList.contains('closed'))showDetails();
+}
+function choose(id){if(selected!==id)lastFocus=selected;selected=id;$('panel').classList.remove('closed');$('app').classList.remove('panel-closed');nodeG.selectAll('g.person').classed('selected',d=>d.id===id);showDetails();if(window.matchMedia('(max-width:800px)').matches){requestAnimationFrame(()=>{$('panel').scrollIntoView({behavior:'smooth',block:'start'});});}}
+function field(dl,label,value){if(value==null||value===''||(Array.isArray(value)&&!value.length))return;const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=Array.isArray(value)?value.join('; '):String(value);dl.append(dt,dd)}
+function showDetails(){if($('panel').classList.contains('closed'))return;const p=db[selected]||{},m=p.milestones||{},ru=lang==='ru',panel=$('panel');panel.replaceChildren();const bar=document.createElement('div');bar.className='bar';const b=document.createElement('button');b.textContent=ru?'🌿 Показать ветвь':'🌿 Show branch';b.onclick=()=>{if(center!==selected){const t=d3.zoomTransform(svg.node());history.push(window.FamilyNavigationHistory.capture({center,selected,expanded,collapsed,navigationPath,zoom:{x:t.x,y:t.y,k:t.k},panelOpen:!panel.classList.contains("closed")}))}center=selected;collapsed.clear();expanded.clear();navigationPath.clear();panel.classList.add('closed');app.classList.add('panel-closed');render()};bar.append(b);
+const share=document.createElement('button');
+share.type='button';
+share.textContent=ru?'🔗 Поделиться ветвью':'🔗 Share branch';
+share.onclick=async()=>{
+ const url=new URL(window.location.href);
+ url.searchParams.set('person',selected);
+ url.hash='';
+ const link=url.href;
+ const invitation=window.BranchShareInvitation.createInvitation(link,ru?'ru':'en');
+
+ const overlay=document.createElement('div');
+ overlay.id='smagarinsky-share-dialog';
+ overlay.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box';
+
+ const panel=document.createElement('div');
+ panel.style.cssText='background:#fff;color:#222;border-radius:14px;padding:20px;width:100%;max-width:440px;max-height:calc(100dvh - 32px);overflow-y:auto;box-sizing:border-box;box-shadow:0 10px 35px rgba(0,0,0,.3)';
+
+ const heading=document.createElement('h3');
+ heading.textContent=ru?'🔗 Поделиться ветвью':'🔗 Share branch';
+ heading.style.cssText='margin:0 0 12px;font-size:19px';
+
+ const info=document.createElement('p');
+ info.textContent=ru?'Сопроводительное письмо и ссылка:':'Invitation letter and link:';
+ info.style.cssText='font-size:14px;margin:0 0 10px';
+
+ const field=document.createElement('textarea');
+ field.value=invitation;
+ field.readOnly=true;
+ field.rows=12;
+ field.style.cssText='width:100%;box-sizing:border-box;font-size:16px;padding:10px;border:1px solid #aaa;border-radius:8px;resize:none;overflow-wrap:anywhere';
+
+ const buttons=document.createElement('div');
+ buttons.style.cssText='display:flex;gap:10px;margin-top:14px;flex-wrap:wrap';
+ buttons.classList.add('share-mobile-buttons');
+ if(!document.getElementById('share-mobile-buttons-style')){
+  const style=document.createElement('style');
+  style.id='share-mobile-buttons-style';
+  style.textContent='@media(max-width:600px){.share-mobile-buttons{flex-direction:column!important}.share-mobile-buttons>button{width:100%;box-sizing:border-box}}';
+  document.head.append(style);
+ }
+
+ const selectButton=document.createElement('button');
+ selectButton.type='button';
+ selectButton.textContent=ru?'Скопировать письмо':'Copy invitation';
+ selectButton.onclick=async()=>{
+  field.focus();
+  field.select();
+  field.setSelectionRange(0,field.value.length);
+  try{await navigator.clipboard.writeText(invitation);selectButton.textContent=ru?'Скопировано ✓':'Copied ✓'}catch(e){document.execCommand('copy')}
+ };
+
+ const closeButton=document.createElement('button');
+ closeButton.type='button';
+ closeButton.textContent=ru?'Закрыть':'Close';
+ closeButton.onclick=()=>overlay.remove();
+
+ const sendButton=document.createElement('button');
+ sendButton.type='button';
+ sendButton.textContent=ru?'Отправить':'Send';
+ sendButton.onclick=async()=>{
+  if(!/^https?:$/.test(url.protocol) || ['localhost','127.0.0.1'].includes(url.hostname)){
+   alert(ru?'Локальную ссылку нельзя отправлять родственникам.':'A local link cannot be sent to relatives.');
+   return;
+  }
+  if(typeof navigator.share==='function'){
+   try{await navigator.share({title:ru?'Ветвь семейного дерева':'Family tree branch',text:invitation})}
+   catch(e){if(e?.name!=='AbortError')alert(String(e))}
+  }else{
+   alert(ru?'Скопируйте письмо и отправьте вручную.':'Copy the invitation and send it manually.');
+  }
+ };
+ buttons.append(sendButton,selectButton,closeButton);
+ panel.append(heading,info,field,buttons);
+ overlay.append(panel);
+ document.body.append(overlay);
+
+};
+bar.append(share);
+
+const exportBranchJson=document.createElement('button');
+exportBranchJson.type='button';
+exportBranchJson.textContent=ru?'📥 Скачать семейную ветвь':'📥 Download family branch';
+exportBranchJson.onclick=()=>{
+ const cards=[...document.querySelectorAll('#svg g.person')];
+ const branchIds=cards.map(card=>card.__data__?.id);
+ if(!branchIds.length||branchIds.some(id=>typeof id!=='string'||!db[id])||new Set(branchIds).size!==branchIds.length||!branchIds.includes(center)){
+  alert(ru?'Ошибка: состав ветви не прошёл проверку.':'Error: branch validation failed.');
+  return;
+ }
+ const included=new Set(branchIds);
+ const persons=Object.fromEntries(branchIds.map(id=>[id,JSON.parse(JSON.stringify(db[id]))]));
+ const externalParentIds=[...new Set(branchIds.flatMap(id=>db[id]?.links?.parents||[]).filter(id=>id&&!included.has(id)))];
+ const packet={
+  format:'smagarinsky-branch-audit',
+  version:1,
+  focusPersonId:center,
+  persons,
+  externalParentIds
+ };
+ const json=JSON.stringify(packet,null,2);
+ const overlay=document.createElement('div');
+ overlay.setAttribute('data-branch-export-consent','true');
+ Object.assign(overlay.style,{position:'fixed',inset:'0',zIndex:'100001',background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center',padding:'12px',boxSizing:'border-box'});
+ const panel=document.createElement('div');
+ Object.assign(panel.style,{background:'#fff',color:'#222',width:'100%',maxWidth:'480px',maxHeight:'90vh',overflowY:'auto',padding:'22px',borderRadius:'12px',boxSizing:'border-box',fontFamily:'Arial,sans-serif'});
+ const heading=document.createElement('h3');
+ heading.textContent=ru?'Скачать JSON семейной ветви':'Download family branch JSON';
+ heading.style.margin='0 0 14px';
+ const info=document.createElement('p');
+ info.style.whiteSpace='pre-line';
+ info.textContent=(ru?'Центральная персона: ':'Focus person: ')+(db[center]?.name?.[lang]||db[center]?.name?.ru||center)
+  +'\n'+(ru?'Персон в пакете: ':'Persons in package: ')+branchIds.length
+  +'\n'+(ru?'Внешних родительских ссылок: ':'External parent references: ')+externalParentIds.length
+  +'\n\n'+(ru?'Пакет содержит полные генеалогические записи, включая персональные сведения живущих родственников.':'The package contains full genealogical records, including personal information about living relatives.');
+ const buttons=document.createElement('div');
+ Object.assign(buttons.style,{display:'flex',gap:'10px',justifyContent:'flex-end',flexWrap:'wrap'});
+ const cancel=document.createElement('button');
+ cancel.type='button';
+ cancel.textContent=ru?'Отмена':'Cancel';
+ const download=document.createElement('button');
+ download.type='button';
+ download.textContent=ru?'Скачать':'Download';
+ download.disabled=false;
+ 
+ const close=()=>overlay.remove();
+ cancel.onclick=close;
+ download.onclick=()=>{
+  
+  const blob=new Blob([json],{type:'application/json;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='smagarinsky-branch-'+center+'.json';
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  close();
+ };
+ buttons.append(cancel,download);
+ panel.append(heading,info,buttons);
+ overlay.append(panel);
+ document.body.append(overlay);
+};
+bar.append(exportBranchJson);
+const suggestCorrection=document.createElement('button');
+suggestCorrection.type='button';
+suggestCorrection.textContent=ru?'✏️ Предложить исправление':'✏️ Suggest a correction';
+suggestCorrection.setAttribute('data-branch-correction','true');
+bar.append(suggestCorrection);
+suggestCorrection.onclick=()=>{
+ const overlay=document.createElement('div');
+ overlay.setAttribute('data-correction-overlay','true');
+ Object.assign(overlay.style,{position:'fixed',inset:'0',zIndex:'99999',background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center',padding:'12px',boxSizing:'border-box'});
+ const form=document.createElement('form');
+ Object.assign(form.style,{background:'#fff',color:'#222',width:'100%',maxWidth:'520px',maxHeight:'90vh',overflowY:'auto',padding:'20px',borderRadius:'12px',boxSizing:'border-box',fontFamily:'Arial,sans-serif'});
+ const heading=document.createElement('h2');heading.textContent=ru?'✏️ Предложить исправление':'✏️ Suggest a correction';heading.style.marginTop='0';form.append(heading);
+ const person=document.createElement('p');person.textContent=(ru?'Персона: ':'Person: ')+name(selected);form.append(person);
+ const purposeLabel=document.createElement('p');
+ purposeLabel.textContent=ru?'Что вы хотите сообщить? Можно выбрать несколько вариантов.':'What would you like to share? Select all that apply.';
+ purposeLabel.style.cssText='margin:12px 0 6px;font-weight:bold';
+ const purpose=document.createElement('div');
+ purpose.setAttribute('data-correction-purposes','true');
+ const purposeOptions=[
+  ['correction',ru?'Исправить неточность':'Correct an inaccuracy'],
+  ['addition',ru?'Добавить новые сведения':'Add new information'],
+  ['media',ru?'Передать фотографии или документы':'Share photos or documents'],
+  ['memory',ru?'Поделиться воспоминаниями':'Share family memories']
+ ];
+ for(const [value,labelText] of purposeOptions){
+  const label=document.createElement('label');
+  label.style.cssText='display:flex;align-items:center;gap:9px;margin:8px 0;cursor:pointer';
+  const checkbox=document.createElement('input');
+  checkbox.type='checkbox';
+  checkbox.name='correctionPurpose';
+  checkbox.value=value;
+  checkbox.checked=value==='addition';
+  checkbox.style.cssText='width:18px;height:18px;flex-shrink:0';
+  label.append(checkbox,document.createTextNode(labelText));
+  purpose.append(label);
+ }
+ form.append(purposeLabel,purpose);
+ const targetLabel=document.createElement('label');
+ targetLabel.textContent=ru?'К кому относится информация?':'Who is this information about?';
+ targetLabel.style.cssText='display:block;margin:14px 0 5px;font-weight:bold';
+ const target=document.createElement('select');
+ target.name='correctionTarget';
+ target.style.cssText='display:block;width:100%;box-sizing:border-box;padding:10px;font-size:16px;border:1px solid #aaa;border-radius:6px';
+ for(const [value,label] of [
+  ['current',ru?'К открытой персоне':'The currently selected person'],
+  ['other',ru?'К другому родственнику':'Another relative']
+ ]){
+  const option=document.createElement('option');
+  option.value=value;
+  option.textContent=label;
+  target.append(option);
+ }
+ const otherName=document.createElement('input');
+ otherName.type='text';
+ otherName.name='otherRelativeName';
+ otherName.placeholder=ru?'Имя и фамилия родственника':'Relative’s full name';
+ otherName.style.cssText='display:none;width:100%;box-sizing:border-box;margin-top:8px;padding:10px;font-size:16px;border:1px solid #aaa;border-radius:6px';
+ target.onchange=()=>{
+  const isOther=target.value==='other';
+  otherName.style.display=isOther?'block':'none';
+  otherName.required=isOther;
+  if(!isOther)otherName.value='';
+ };
+ form.append(targetLabel,target,otherName);
+ const addField=(labelText,tag,required=false)=>{
+  const label=document.createElement('label');
+  label.textContent=labelText;
+  label.style.display='block';
+  label.style.margin='12px 0 5px';
+  const input=document.createElement(tag);
+  input.required=required;
+  Object.assign(input.style,{display:'block',width:'100%',boxSizing:'border-box',padding:'10px',fontSize:'16px',border:'1px solid #aaa',borderRadius:'6px'});
+  if(tag==='textarea'){input.rows=3;input.style.resize='vertical'}
+  form.append(label,input);
+  return {label,input};
+ };
+ const senderField=addField(ru?'Ваше имя':'Your name','input',true);
+ const correctionDetails=addField(ru?'Что неверно?':'What is incorrect?','textarea');
+ const correctionProposal=addField(ru?'Как правильно?':'Suggested correction','textarea');
+ const additionDetails=addField(ru?'Какие сведения хотите добавить?':'What information would you like to add?','textarea');
+ const mediaDetails=addField(ru?'Опишите фотографии или документы, которые хотите передать':'Describe the photos or documents you would like to share','textarea');
+ const memoryDetails=addField(ru?'Поделитесь семейными воспоминаниями':'Share your family memories','textarea');
+ const contactField=addField(ru?'Контакт для связи (необязательно)':'Contact (optional)','input');
+ const purposeFields={correction:[correctionDetails,correctionProposal],addition:[additionDetails],media:[mediaDetails],memory:[memoryDetails]};
+ const updatePurposeFields=()=>{
+  const checked=Array.from(purpose.querySelectorAll('input:checked')).map(x=>x.value);
+  for(const [type,fields] of Object.entries(purposeFields)){
+   const visible=checked.includes(type);
+   for(const field of fields){
+    field.label.style.display=visible?'block':'none';
+    field.input.style.display=visible?'block':'none';
+    field.input.required=visible;
+   }
+  }
+ };
+ purpose.addEventListener('change',updatePurposeFields);
+ updatePurposeFields();
+ const consentBox=document.createElement('div');
+ consentBox.setAttribute('data-publication-consent','true');
+ consentBox.style.cssText='margin-top:16px;padding:12px;border:1px solid #ccc;border-radius:8px';
+
+ const consentHeading=document.createElement('p');
+ consentHeading.style.cssText='font-weight:bold;margin:0 0 10px';
+ consentHeading.textContent=ru?'\u0420\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u0438\u0435 \u043d\u0430 \u043f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u044e':'Publication permission';
+ consentBox.append(consentHeading);
+
+ const consentOptions=[
+  ['publish',ru?'\u042f \u0440\u0430\u0437\u0440\u0435\u0448\u0430\u044e \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u044c \u0438 \u043f\u0443\u0431\u043b\u0438\u043a\u043e\u0432\u0430\u0442\u044c \u043f\u0440\u0435\u0434\u043e\u0441\u0442\u0430\u0432\u043b\u0435\u043d\u043d\u044b\u0435 \u043c\u043d\u043e\u0439 \u0441\u0432\u0435\u0434\u0435\u043d\u0438\u044f, \u0444\u043e\u0442\u043e\u0433\u0440\u0430\u0444\u0438\u0438 \u0438 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b \u0432 \u0441\u0435\u043c\u0435\u0439\u043d\u043e\u0439 \u043b\u0435\u0442\u043e\u043f\u0438\u0441\u0438 «\u041b\u0435\u0442\u043e\u043f\u0438\u0441\u044c \u043f\u043e\u043a\u043e\u043b\u0435\u043d\u0438\u0439».':'I permit the use and publication of the information, photos and documents I provide in the family chronicle.'],
+  ['review',ru?'\u042f \u043f\u0435\u0440\u0435\u0434\u0430\u044e \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u044b \u0442\u043e\u043b\u044c\u043a\u043e \u0434\u043b\u044f \u043e\u0437\u043d\u0430\u043a\u043e\u043c\u043b\u0435\u043d\u0438\u044f \u0438 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438, \u0431\u0435\u0437 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u0438\u044f \u043d\u0430 \u0438\u0445 \u043f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u044e.':'I provide these materials for review and verification only, without permission to publish.']
+ ];
+
+ for(const [value,labelText] of consentOptions){
+  const label=document.createElement('label');
+  label.style.cssText='display:flex;align-items:flex-start;gap:9px;margin:10px 0;cursor:pointer';
+
+  const radio=document.createElement('input');
+  radio.type='radio';
+  radio.name='publicationConsent';
+  radio.value=value;
+  radio.required=true;
+  radio.style.cssText='width:18px;height:18px;flex-shrink:0;margin-top:3px';
+
+  label.append(radio,document.createTextNode(labelText));
+  consentBox.append(label);
+ }
+
+ const consentExceptions=document.createElement('textarea');
+ consentExceptions.name='publicationExceptions';
+ consentExceptions.rows=2;
+ consentExceptions.placeholder=ru?'\u0418\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f \u0438\u0437 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u0438\u044f (\u0435\u0441\u043b\u0438 \u0435\u0441\u0442\u044c)':'Exceptions to publication permission (if any)';
+ consentExceptions.style.cssText='width:100%;box-sizing:border-box;margin-top:8px;padding:8px';
+
+ consentBox.append(consentExceptions);
+ form.append(consentBox);
+ const actions=document.createElement('div');Object.assign(actions.style,{display:'flex',justifyContent:'flex-end',gap:'10px',marginTop:'20px',flexWrap:'wrap'});
+ const cancel=document.createElement('button');cancel.type='button';cancel.textContent=ru?'Отмена':'Cancel';
+ cancel.onclick=()=>overlay.remove();
+ const submit=document.createElement('button');
+ submit.type='submit';
+ submit.textContent=ru?'📧 Отправить замечание':'📧 Email correction';
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const checked=Array.from(purpose.querySelectorAll('input:checked')).map(x=>x.value);
+  if(!checked.length){
+   alert(ru?'Выберите хотя бы один вариант.':'Select at least one option.');
+   return;
+  }
+  const personName=name(selected);
+  const targetName=target.value==='other'?otherName.value.trim():personName;
+  if(!targetName){
+   alert(ru?'Укажите имя родственника.':'Enter the relative name.');
+   return;
+  }
+  const url=new URL(window.location.href);
+  url.searchParams.set('person',selected);
+  url.hash='';
+  const subject=(ru?'Сведения для семейной летописи — ':'Family chronicle information — ')+targetName;
+  const sections=[];
+  const addSection=(title,items)=>{
+   sections.push(title+'\n'+items.join('\n'));
+  };
+  if(checked.includes('correction')){
+   addSection(ru?'ИСПРАВЛЕНИЕ':'CORRECTION',[
+    (ru?'Что неверно: ':'What is incorrect: ')+correctionDetails.input.value.trim(),
+    (ru?'Как правильно: ':'Suggested correction: ')+correctionProposal.input.value.trim()
+   ]);
+  }
+  if(checked.includes('addition')){
+   addSection(ru?'НОВЫЕ СВЕДЕНИЯ':'NEW INFORMATION',[
+    additionDetails.input.value.trim()
+   ]);
+  }
+  if(checked.includes('media')){
+   addSection(ru?'ФОТОГРАФИИ И ДОКУМЕНТЫ':'PHOTOS AND DOCUMENTS',[
+    mediaDetails.input.value.trim(),
+    ru?'Приложите файлы к письму вручную.':'Please attach files to the email manually.'
+   ]);
+  }
+  if(checked.includes('memory')){
+   addSection(ru?'СЕМЕЙНЫЕ ВОСПОМИНАНИЯ':'FAMILY MEMORIES',[
+    memoryDetails.input.value.trim()
+   ]);
+  }
+  const header=ru?[
+   'Родственник: '+targetName,
+   'Открытая карточка: '+personName,
+   'Ссылка на открытую карточку: '+url.href,
+   'Отправитель: '+senderField.input.value.trim()
+  ]:[
+   'Relative: '+targetName,
+   'Open person card: '+personName,
+   'Link to open person card: '+url.href,
+   'Sender: '+senderField.input.value.trim()
+  ];
+  const contact=(ru?'Контакт: ':'Contact: ')+
+   (contactField.input.value.trim()||(ru?'Не указан':'Not provided'));
+  const consentSelection=consentBox.querySelector('input[name="publicationConsent"]:checked');
+  if(!consentSelection){
+   alert(ru?'\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u0438\u0435 \u043d\u0430 \u043f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u044e.':'Select a publication permission option.');
+   return;
+  }
+
+  const consentLabel=consentOptions.find(item=>item[0]===consentSelection.value);
+  if(!consentLabel){
+   alert(ru?'\u041e\u0448\u0438\u0431\u043a\u0430 \u0432\u044b\u0431\u043e\u0440\u0430 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u0438\u044f.':'Invalid publication permission.');
+   return;
+  }
+
+  const permissionText=consentLabel[1];
+  const exceptionText=consentExceptions.value.trim();
+
+  const permissionSection=[
+   ru?'\u0420\u0410\u0417\u0420\u0415\u0428\u0415\u041d\u0418\u0415 \u041d\u0410 \u041f\u0423\u0411\u041b\u0418\u041a\u0410\u0426\u0418\u042e':'PUBLICATION PERMISSION',
+   permissionText,
+   (ru?'\u0418\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f \u0438 \u043e\u0433\u0440\u0430\u043d\u0438\u0447\u0435\u043d\u0438\u044f: ':'Exceptions and restrictions: ')+
+    (exceptionText||(ru?'\u041d\u0435 \u0443\u043a\u0430\u0437\u0430\u043d\u044b':'None specified'))
+  ].join('\n');
+
+  const body=header.join('\n')+'\n\n'+sections.join('\n\n')+'\n\n'+contact+'\n\n'+permissionSection;
+  const mailto='mailto:smag48@gmail.com?subject='+
+   encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  const preview=document.createElement('div');
+  Object.assign(preview.style,{position:'fixed',inset:'0',zIndex:'100001',background:'rgba(0,0,0,.7)',display:'flex',alignItems:'center',justifyContent:'center',padding:'12px',boxSizing:'border-box'});
+  const panel=document.createElement('div');
+  Object.assign(panel.style,{background:'#fff',color:'#222',width:'100%',maxWidth:'540px',maxHeight:'90dvh',overflowY:'auto',padding:'20px',borderRadius:'12px',boxSizing:'border-box'});
+  const heading=document.createElement('h2');
+  heading.textContent=ru?'📧 Предварительный просмотр':'📧 Email preview';
+  const recipient=document.createElement('p');
+  recipient.textContent=(ru?'Получатель: ':'Recipient: ')+'smag48@gmail.com';
+  const subjectLine=document.createElement('p');
+  subjectLine.textContent=(ru?'Тема: ':'Subject: ')+subject;
+  const field=document.createElement('textarea');
+  field.value=body;
+  field.readOnly=true;
+  field.rows=12;
+  Object.assign(field.style,{width:'100%',boxSizing:'border-box',fontSize:'16px',padding:'10px',border:'1px solid #aaa',borderRadius:'8px',resize:'vertical'});
+  const buttons=document.createElement('div');
+  Object.assign(buttons.style,{display:'flex',gap:'10px',flexWrap:'wrap',marginTop:'14px'});
+  const copy=document.createElement('button');
+  copy.type='button';
+  copy.textContent=ru?'Скопировать письмо':'Copy email';
+  copy.onclick=async()=>{
+   const text=(ru?'Кому: ':'To: ')+'smag48@gmail.com\n'+(ru?'Тема: ':'Subject: ')+subject+'\n\n'+body;
+   try{await navigator.clipboard.writeText(text);copy.textContent=ru?'Скопировано ✓':'Copied ✓'}
+   catch(err){field.focus();field.select();document.execCommand('copy')}
+  };
+  const openMail=document.createElement('button');
+  openMail.type='button';
+  openMail.textContent=ru?'Открыть почту':'Open email app';
+  openMail.onclick=()=>{window.location.href=mailto};
+  const closePreview=document.createElement('button');
+  closePreview.type='button';
+  closePreview.textContent=ru?'Закрыть':'Close';
+  closePreview.onclick=()=>preview.remove();
+  buttons.append(copy,openMail,closePreview);
+  panel.append(heading,recipient,subjectLine,field,buttons);
+  preview.append(panel);
+  document.body.append(preview);
+ });
+ actions.append(cancel,submit);form.append(actions);overlay.append(form);document.body.append(overlay);
+ const onKey=e=>{if(e.key==='Escape'){overlay.remove();document.removeEventListener('keydown',onKey)}};
+ document.addEventListener('keydown',onKey);
+ cancel.onclick=()=>{overlay.remove();document.removeEventListener('keydown',onKey)};
+};
+const back=document.createElement('button');back.textContent=ru?'↶ Назад':'↶ Back';back.disabled=history.length===0;back.onclick=restoreNavigationHistory;bar.append(back);const close=document.createElement("button");close.type="button";close.textContent=ru?"✕ Закрыть":"✕ Close";close.onclick=()=>{panel.classList.add("closed");$("app").classList.add("panel-closed")};bar.append(close);panel.append(bar);const h=document.createElement('h2');h.textContent=name(selected);panel.append(h);if(p.mainPhoto){let img=document.createElement('img');img.src=p.mainPhoto;img.alt=name(selected);img.onerror=()=>img.replaceWith(Object.assign(document.createElement('p'),{className:'muted',textContent:ru?'Фотография недоступна':'Photo unavailable'}));panel.append(img)}const dl=document.createElement('dl');field(dl,ru?'Годы жизни':'Years',p.years);for(const [key,label] of [['birthPlace',ru?'Место рождения':'Birthplace'],['marriage',ru?'Брак':'Marriage'],['occupation',ru?'Занятие':'Occupation'],['burial',ru?'Захоронение':'Burial']])field(dl,label,translated(m[key]));field(dl,ru?'Биография':'Biography',translated(p.bio));field(dl,ru?'Родители':'Parents',parents(selected).map(name));field(dl,ru?'Супруг(а)':'Spouse',spouse(selected).map(name));field(dl,ru?'Дети':'Children',children(selected).map(name));panel.append(dl);
+const title=document.createElement('h3');title.textContent=ru?'📁 Документы и фотографии':'📁 Documents and photos';panel.append(title);const entries=docs[p.archive||selected]||docs[selected]||[];if(!entries.length){const no=document.createElement('p');no.className='muted';no.textContent=ru?'В индексе документов нет записей для этой персоны.':'No indexed documents for this person.';panel.append(no)}else{const summary=document.createElement('p');summary.className='small';summary.textContent=(ru?'Материалов в архиве: ':'Archive items: ')+entries.length;panel.append(summary);for(const entry of entries.slice(0,12)){const a=document.createElement('a');a.className='doc';a.textContent=(entry.type==='video'?'🎬 ':entry.type==='book'?'📚 ':'📄 ')+(translated(entry.title)||entry.url||'Document');a.href='documents/'+encodeURIComponent(p.archive||selected)+'/'+encodeURIComponent(entry.url);a.target='_blank';a.rel='noopener';a.title=ru?'Открыть архив персоны на действующем сайте':'Open person archive on current website';panel.append(a)}if(entries.length>12){let x=document.createElement('p');x.className='muted';x.textContent=ru?'Показаны первые 12 материалов. Остальные — в архиве.':'First 12 shown; more in archive.';panel.append(x)}}const note=document.createElement('p');note.className='muted';note.textContent=ru?'Документы открываются через действующий сайт; для них нужен интернет.':'Documents open on the existing site; internet required.';panel.append(note);const archiveLink=document.createElement('a');archiveLink.className='doc';archiveLink.textContent=ru?'📁 Открыть весь архив':'📁 Open full archive';archiveLink.href='documents/archive.html?id='+encodeURIComponent(p.archive||selected)+'&lang='+lang;archiveLink.target='_blank';archiveLink.rel='noopener';panel.append(archiveLink)}
+function restoreNavigationHistory(){
+ const previous=history.pop();
+ if(!previous)return;
+ if(!db[previous.center])return;
+ center=previous.center;
+ selected=db[previous.selected]?previous.selected:center;
+ collapsed.clear();
+ expanded.clear();
+ navigationPath.clear();
+ for(const id of previous.collapsed)if(db[id])collapsed.add(id);
+ for(const id of previous.expanded)if(db[id])expanded.add(id);
+ for(const id of previous.navigationPath)if(db[id])navigationPath.add(id);
+ const panel=$('panel'),app=$('app');
+ panel.classList.toggle('closed',!previous.panelOpen);
+ app.classList.toggle('panel-closed',!previous.panelOpen);
+ svg.interrupt();
+ render(true);
+  if(window.matchMedia("(max-width:800px)").matches){panel.classList.add("closed");app.classList.add("panel-closed");requestAnimationFrame(()=>{window.scrollTo({top:0,behavior:"smooth"});});}
+ const z=previous.zoom;
+ if(z&&Number.isFinite(z.x)&&Number.isFinite(z.y)&&Number.isFinite(z.k)&&z.k>0){
+  svg.call(zoom.transform,d3.zoomIdentity.translate(z.x,z.y).scale(z.k));
+ }
+}
+function returnToSelected(){
+ const id=selected;
+ $('panel').classList.add('closed');$('app').classList.add('panel-closed');
+ if(!nodeG.selectAll('g.person').data().some(d=>d.id===id)){
+   const path=window.Kinship.findPath(db,center,id,true);if(!path){alert('Родственный путь не найден');return;}for(const who of path)navigationPath.add(who);render(true);
+ }
+ const match=nodeG.selectAll('g.person').filter(d=>d.id===id);
+ if(!match.empty()){
+   const d=match.datum(),w=$('stage').clientWidth,h=$('stage').clientHeight;
+   const current=d3.zoomTransform(svg.node());
+   svg.transition().duration(400).call(zoom.transform,d3.zoomIdentity.translate(w/2-d.x*current.k,h/2-d.y*current.k).scale(current.k));
+ }
+}
+function goHome(){center=db.person_vulf_1898?'person_vulf_1898':ids[0];selected=center;
+ $('panel').classList.add('closed');$('app').classList.add('panel-closed');collapsed.clear();expanded.clear();navigationPath.clear();history.length=0;render();centerOn(center);}
+function centerOn(id){const node=nodeG.selectAll('g.person').filter(d=>d.id===id);if(node.empty())return;const p=node.datum(),w=$('stage').clientWidth,h=$('stage').clientHeight,k=Math.min(1,d3.zoomTransform(svg.node()).k);svg.transition().duration(380).call(zoom.transform,d3.zoomIdentity.translate(w/2-p.x*k,h/2-p.y*k).scale(k));}
+function surnameParts(id){
+ const raw=name(id).trim();const base=raw.replace(/\s*\([^)]*\)/g,'').trim();const words=base.split(/\s+/).filter(Boolean);
+ const candidate=surnameOverrides[id]?.[lang]||surnameOverrides[id]?.ru;const saved=(typeof candidate==='string'&&candidate.trim().split(/\s+/).length===1)?candidate.trim():'';
+ let surname=saved||'';
+ if(!surname){
+   // Surname is normally the last component in Russian patronymic names.
+   // Other cases require manual confirmation in the directory editor.
+   surname=words.length>=3?words[words.length-1]:words.length===2?words[1]:(words[0]||'');
+ }
+ const ix=words.findIndex(w=>w.toLocaleLowerCase(lang)===surname.toLocaleLowerCase(lang));
+ const rest=ix>=0?words.filter((_,i)=>i!==ix).join(' '):base;
+ return {surname,rest,uncertain:!saved&&words.length<3};
+}
+function surnameKey(id){return surnameParts(id).surname.toLocaleLowerCase(lang)}
+function directoryName(id){const {surname,rest}=surnameParts(id);return (surname+' '+rest).trim()}
+const fields=[
+ ['name.ru','Полное имя (русский)','text'],['name.en','Full name (English)','text'],
+ ['years','Годы жизни','text'],['gender','Пол','select'],['isDeceased','Умер(ла)','checkbox'],
+ ['mainPhoto','Путь к основной фотографии','text'],['archive','ID архива документов','text'],
+ ['milestones.birthPlace.ru','Место рождения (RU)','text'],['milestones.birthPlace.en','Birthplace (EN)','text'],
+ ['milestones.marriage.ru','Сведения о браке (RU)','text'],['milestones.marriage.en','Marriage details (EN)','text'],
+ ['milestones.occupation.ru','Занятие (RU)','text'],['milestones.occupation.en','Occupation (EN)','text'],
+ ['milestones.burial.ru','Место захоронения (RU)','text'],['milestones.burial.en','Burial (EN)','text'],
+ ['bio.ru','Биография (RU)','textarea'],['bio.en','Biography (EN)','textarea'],
+ ['role.ru','Дополнительная характеристика (RU)','text'],['role.en','Additional description (EN)','text'],
+ ['familyText.ru','Семейные сведения (RU; каждый абзац с новой строки)','textarea-lines'],['familyText.en','Family notes (EN; one paragraph per line)','textarea-lines'],
+
+];
+
+// Relation controls use existing person IDs internally but display human names.
+function relationSelect(label,values,chosen,multiple=false){
+ const wrap=document.createElement('div');wrap.className='wide relation-widget';
+ const heading=document.createElement('label');heading.textContent=label;wrap.append(heading);
+ const selected=new Set(chosen.filter(x=>values.includes(x)));
+ const current=document.createElement('div');current.className='relation-current';wrap.append(current);
+ const search=document.createElement('input');search.type='search';search.placeholder='Поиск по имени или фамилии…';search.setAttribute('aria-label','Поиск: '+label);wrap.append(search);
+ const results=document.createElement('div');results.className='relation-results';wrap.append(results);
+ const caption=document.createElement('div');caption.className='help';caption.textContent=multiple?'Нажмите «Добавить» рядом с именем. Удалить связь можно кнопкой ×.':'Выберите человека из результатов поиска. Для удаления связи нажмите ×.';wrap.append(caption);
+ function displayName(key){return (db[key]?.name?.ru||key)+' · '+(db[key]?.years||'')}
+ function redraw(){current.replaceChildren();if(!selected.size){const empty=document.createElement('span');empty.className='help';empty.textContent='Связи не указаны';current.append(empty)}
+ for(const key of selected){const chip=document.createElement('span');chip.className='relation-chip';const name=document.createElement('span');name.textContent=displayName(key);chip.append(name);const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.title='Удалить связь';remove.onclick=()=>{selected.delete(key);redraw()};chip.append(remove);current.append(chip)}
+ results.replaceChildren();const q=search.value.toLocaleLowerCase('ru').trim();if(!q){const note=document.createElement('span');note.className='help';note.textContent='Введите не менее 2 букв для поиска';results.append(note);return}if(q.length<2)return;
+ const matches=values.filter(key=>!selected.has(key)&&(db[key]?.name?.ru||'').toLocaleLowerCase('ru').includes(q)).slice(0,30);
+ for(const key of matches){const line=document.createElement('div');line.className='relation-result';const text=document.createElement('span');text.textContent=displayName(key);const add=document.createElement('button');add.type='button';add.textContent='Добавить';add.onclick=()=>{if(!multiple)selected.clear();selected.add(key);search.value='';redraw()};line.append(text,add);results.append(line)}if(!matches.length)results.textContent='Совпадений не найдено';}
+ search.oninput=redraw;wrap.getRelationValues=()=>[...selected];wrap.setRelationValues=newValues=>{selected.clear();for(const x of newValues)if(values.includes(x))selected.add(x);redraw()};redraw();wrap.dataset.relation=label;return wrap;
+}
+function relationValues(label){const control=[...$('editorGrid').querySelectorAll('[data-relation]')].find(x=>x.dataset.relation===label);return control?.getRelationValues()||[]}
+function isAncestor(ancestor,person,records,visited=new Set()){
+ if(ancestor===person)return true;
+ if(visited.has(person))return false;visited.add(person);
+ return (records[person]?.links?.parents||[]).some(parent=>parent&&records[parent]&&isAncestor(ancestor,parent,records,visited));
+}
+let editingId=null,creatingPerson=false;let pendingUnionChildren=new Map();let pendingRemovedChildren=new Set();
+const getPath=(obj,path)=>path.split('.').reduce((o,k)=>o?.[k],obj);
+function setPath(obj,path,val){const parts=path.split('.');let cursor=obj;for(const k of parts.slice(0,-1)){if(!cursor[k]||typeof cursor[k]!=='object')cursor[k]={};cursor=cursor[k]}cursor[parts.at(-1)]=val}
+function safeSave(){try{localStorage.setItem(editsKey,JSON.stringify(personEdits));return true}catch(e){$('editorMessage').textContent='Не удалось сохранить в браузере. Проверьте настройки хранилища или экспортируйте базу.';return false}}
+function editPerson(id){/* PUBLIC_READONLY_2415 */ return; pendingUnionChildren=new Map();pendingRemovedChildren=new Set();creatingPerson=false;editingId=id;const p=db[id];$('editorDelete').hidden=false;$('editorReset').hidden=false;$('editorTitle').textContent='✎ '+(p.name?.ru||id);$('editorMessage').textContent='';const grid=$('editorGrid');grid.replaceChildren();
+ const ident=document.createElement('p');ident.className='wide help';ident.textContent='Постоянный идентификатор: '+id+' (не изменяется). Связи выбираются по именам из существующих персон.';grid.append(ident);
+ for(const [path,title,type] of fields){const lab=document.createElement('label');lab.textContent=title;lab.className=type.startsWith('textarea')?'wide':'';let el;
+  if(type==='textarea'||type==='textarea-lines')el=document.createElement('textarea');else if(type==='select'){el=document.createElement('select');for(const [value,label] of [['male','Мужской'],['female','Женский'],['unknown','Не указан']]){const opt=document.createElement('option');opt.value=value;opt.textContent=label;el.append(opt)}}else{el=document.createElement('input');el.type=type==='checkbox'?'checkbox':'text'}
+  el.dataset.path=path;const v=getPath(p,path);if(type==='checkbox')el.checked=!!v;else if(path.startsWith('links.'))el.value=Array.isArray(v)?v.join(', '):(path==='links.spouses'?[...(p.links?.spouses||[]),...(p.links?.spouse?[p.links.spouse]:[])].join(', '):'');else el.value=type==='textarea-lines'?(Array.isArray(v)?v.join('\n'):(v||'')):(v??'');
+  if(type==='checkbox')el.style.width='auto';lab.append(el);grid.append(lab)
+ }
+ const candidates=ids.filter(x=>x!==id).sort((a,b)=>(db[a].name?.ru||a).localeCompare(db[b].name?.ru||b,'ru'));
+ const pp=parents(id);const ss=spouse(id);const cc=children(id);
+ const father=pp.find(x=>db[x]?.gender==='male');const mother=pp.find(x=>db[x]?.gender==='female');
+ const unknown=pp.filter(x=>x!==father&&x!==mother);
+ grid.append(relationSelect('Отец',candidates.filter(x=>db[x]?.gender==='male'||db[x]?.gender==='unknown'||!db[x]?.gender),father?[father]:unknown.slice(0,1)));
+ grid.append(relationSelect('Мать',candidates.filter(x=>db[x]?.gender==='female'||db[x]?.gender==='unknown'||!db[x]?.gender),mother?[mother]:unknown.slice(1,2)));
+ grid.append(relationSelect('Супруги',candidates,ss,true));
+ const childControl=relationSelect('Дети',candidates,cc,true);childControl.style.display='none';grid.append(childControl);
+ const unionBox=document.createElement('section');unionBox.className='wide';unionBox.style.cssText='padding:12px;border:1px solid #526d8d;border-radius:10px';
+ const unionTitle=document.createElement('h3');unionTitle.textContent='Семейные союзы и совместные дети';unionBox.append(unionTitle);
+ const unionHint=document.createElement('p');unionHint.className='help';unionHint.textContent='Управляйте детьми здесь: добавляйте к выбранному союзу, меняйте союз или удаляйте только родственную связь. Сама карточка ребёнка при удалении связи сохраняется. Все изменения применяются после нажатия «Сохранить изменения».';unionBox.append(unionHint);
+ const unionList=document.createElement('div');unionBox.append(unionList);
+ const redrawUnions=()=>{unionList.replaceChildren();const partners=relationValues('Супруги');const kids=relationValues('Дети');
+  for(const partner of partners){const section=document.createElement('div');section.style.cssText='margin:12px 0;padding:10px;border:1px solid #526d8d;border-radius:8px';const heading=document.createElement('p');heading.textContent='♡ '+(db[partner]?.name?.ru||partner);heading.style.fontWeight='bold';section.append(heading);
+   const joint=kids.filter(child=>{const assigned=pendingUnionChildren.get(child);if(assigned)return assigned===partner;const ps=db[child]?.links?.parents||[];return ps.includes(partner)&&ps.includes(id)});
+   const line=document.createElement('p');line.textContent='Совместные дети: '+(joint.length?joint.map(x=>db[x]?.name?.ru||x).join(', '):'не указаны');section.append(line);
+   for(const child of joint){const r=document.createElement('div');r.className='relation-result';const t=document.createElement('span');t.textContent=db[child]?.name?.ru||child;const remove=document.createElement('button');remove.type='button';remove.textContent='Убрать связь';remove.title='Убрать связь с этой персоной, не удаляя карточку ребёнка';remove.onclick=()=>{if(!confirm('Убрать родственную связь «'+(db[child]?.name?.ru||child)+'» с «'+(db[id]?.name?.ru||id)+'»?\n\nСама персона останется в базе. Изменение вступит в силу после сохранения.'))return;pendingRemovedChildren.add(child);pendingUnionChildren.delete(child);const w=childControl;w.setRelationValues(relationValues('Дети').filter(x=>x!==child));redrawUnions()};r.append(t,remove);section.append(r)}
+   const query=document.createElement('input');query.type='search';query.placeholder='Найти существующего ребёнка (2+ буквы)…';query.style.width='100%';section.append(query);
+   const matches=document.createElement('div');matches.className='relation-results';section.append(matches);
+   query.oninput=()=>{matches.replaceChildren();const q=query.value.trim().toLocaleLowerCase('ru');if(q.length<2)return;
+    for(const child of ids.filter(x=>x!==id&&x!==partner&&!joint.includes(x)&&(db[x]?.name?.ru||'').toLocaleLowerCase('ru').includes(q)).slice(0,12)){
+     const row=document.createElement('div');row.className='relation-result';const label=document.createElement('span');label.textContent=db[child]?.name?.ru||child;const btn=document.createElement('button');btn.type='button';btn.textContent='Добавить к этому союзу';btn.onclick=()=>{
+      const current=(db[child]?.links?.parents||[]).filter(Boolean);const others=current.filter(x=>x!==id&&x!==partner);
+      if(others.length&&!confirm('У «'+(db[child]?.name?.ru||child)+'» уже указан другой родитель: '+others.map(x=>db[x]?.name?.ru||x).join(', ')+'.\n\nЗаменить его на выбранного супруга? Изменение будет сохранено только после общего подтверждения.'))return;
+      pendingRemovedChildren.delete(child);pendingUnionChildren.set(child,partner);const w=[...grid.querySelectorAll('[data-relation]')].find(x=>x.dataset.relation==='Дети');w?.setRelationValues([...new Set([...relationValues('Дети'),child])]);redrawUnions();
+     };row.append(label,btn);matches.append(row)}
+   };
+   const newBtn=document.createElement('button');newBtn.type='button';newBtn.textContent='＋ Создать нового совместного ребёнка';newBtn.onclick=()=>{
+    if(!confirm('Откроется форма новой персоны. Несохранённые изменения текущей записи будут потеряны. Продолжить?'))return;
+    addPerson();const father=[...$('editorGrid').querySelectorAll('[data-relation]')].find(x=>x.dataset.relation==='Отец');const mother=[...$('editorGrid').querySelectorAll('[data-relation]')].find(x=>x.dataset.relation==='Мать');
+    for(const parent of [id,partner]){const widget=db[parent]?.gender==='female'?mother:father;const other=widget===father?mother:father;if(!widget.getRelationValues().length)widget.setRelationValues([parent]);else if(!other.getRelationValues().length)other.setRelationValues([parent]);}
+    $('editorMessage').textContent='Родители выбраны автоматически. Заполните имя ребёнка и сохраните новую персону.';
+   };section.append(newBtn);unionList.append(section);
+  }
+  const remaining=kids.filter(child=>!partners.some(partner=>{const assigned=pendingUnionChildren.get(child);if(assigned)return assigned===partner;return (db[child]?.links?.parents||[]).includes(partner)}));if(remaining.length){const t=document.createElement('p');t.textContent='Дети без указанного второго родителя из списка супругов:';unionList.append(t);for(const child of remaining){const r=document.createElement('div');r.className='relation-result';const label=document.createElement('span');label.textContent=db[child]?.name?.ru||child;const remove=document.createElement('button');remove.type='button';remove.textContent='Убрать связь';remove.onclick=()=>{if(!confirm('Убрать родственную связь с «'+(db[child]?.name?.ru||child)+'»? Сама персона останется в базе.'))return;pendingRemovedChildren.add(child);childControl.setRelationValues(relationValues('Дети').filter(x=>x!==child));redrawUnions()};r.append(label,remove);unionList.append(r)}}if(!partners.length&&!kids.length)unionList.textContent='Супруги и дети пока не указаны.';
+ };
+ grid.append(unionBox);const spouseWidget=[...grid.querySelectorAll('[data-relation]')].find(x=>x.dataset.relation==='Супруги');const childWidget=[...grid.querySelectorAll('[data-relation]')].find(x=>x.dataset.relation==='Дети');for(const widget of [spouseWidget,childWidget])widget?.addEventListener('click',()=>queueMicrotask(redrawUnions));redrawUnions();
+ const archiveBox=document.createElement('section');archiveBox.className='wide';archiveBox.style.cssText='padding:12px;border:1px solid #526d8d;border-radius:10px';const ah=document.createElement('h3');ah.textContent='Документы и архив';archiveBox.append(ah);const docEntries=docs[p.archive||id]||docs[id]||[];const desc=document.createElement('p');desc.className='help';desc.textContent='В текущем индексе документов найдено: '+docEntries.length+'. Архивный идентификатор редактируется выше. Новые файлы нельзя безопасно встроить в database.js: для их публикации потребуется обновить documents-index.js и скопировать файлы в папку documents/.';archiveBox.append(desc);if(docEntries.length){const ul=document.createElement('ul');for(const entry of docEntries.slice(0,12)){const li=document.createElement('li');li.textContent=entry.title?.ru||entry.title?.en||entry.url||'Документ';ul.append(li)}archiveBox.append(ul)}grid.append(archiveBox);
+ const notice=document.createElement('p');notice.className='wide help';notice.textContent='Изменение связей затрагивает также записи супругов и детей. Перед сохранением программа покажет список изменений.';grid.append(notice);
+ $('editorOverlay').classList.add('open');$('editorGrid').querySelector('input')?.focus();
+}
+function closeEditor(){if(creatingPerson&&editingId){delete db[editingId];const n=ids.indexOf(editingId);if(n>=0)ids.splice(n,1)}$('editorOverlay').classList.remove('open');editingId=null;creatingPerson=false}
+function addPerson(){/* PUBLIC_READONLY_2415 */ return; 
+ let id;do{id='person_new_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7)}while(db[id]);
+ db[id]={name:{ru:'',en:''},years:'',gender:'unknown',isDeceased:false,mainPhoto:'',bio:{ru:'',en:''},milestones:{},links:{parents:[],spouse:null,spouses:[]},archive:id};
+ ids.push(id);creatingPerson=true;editPerson(id);creatingPerson=true;
+ $('editorTitle').textContent='＋ Добавление персоны';$('editorDelete').hidden=true;$('editorReset').hidden=true;
+ const note=document.createElement('p');note.className='wide help';note.textContent='Новая запись будет создана только после нажатия «Сохранить изменения». Для фотографии укажите путь к файлу в папке photos/.';$('editorGrid').prepend(note);
+}
+
+function savePerson(e){/* PUBLIC_READONLY_2415 */ return; e.preventDefault();if(!editingId)return;
+ const id=editingId, old=db[id],next=JSON.parse(JSON.stringify(old));
+ for(const el of $('editorGrid').querySelectorAll('[data-path]')){
+  const path=el.dataset.path;setPath(next,path,el.type==='checkbox'?el.checked:(path.startsWith('familyText.')?el.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean):el.value.trim()));
+ }
+ if(!next.name?.ru?.trim()){$('editorMessage').textContent='Полное имя на русском не может быть пустым.';return}
+ const pp=[...new Set([...relationValues('Отец'),...relationValues('Мать')])];
+ const ss=[...new Set(relationValues('Супруги'))],cc=[...new Set(relationValues('Дети'))].filter(x=>!pendingRemovedChildren.has(x));
+ if(pp.length>2){$('editorMessage').textContent='Можно указать не более двух родителей.';return}
+ if(pp.some(x=>x===id)||ss.some(x=>x===id)||cc.some(x=>x===id)){$('editorMessage').textContent='Нельзя указать человека его собственным родственником.';return}
+ const draft=Object.fromEntries(ids.map(x=>[x,JSON.parse(JSON.stringify(db[x]))]));
+ draft[id]=next;
+ const sameRelations=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+ const oldParents=parents(id),oldSpouses=spouse(id),oldChildren=children(id);
+ const relationsChanged=creatingPerson||
+   !sameRelations(oldParents,pp)||
+   !sameRelations(oldSpouses,ss)||
+   !sameRelations(oldChildren,cc)||
+   pendingUnionChildren.size>0||
+   pendingRemovedChildren.size>0;
+ if(relationsChanged){next.links??={};next.links.parents=pp;next.links.spouses=ss;next.links.spouse=ss[0]||null;}
+ const changed=new Set([id]);
+ if(relationsChanged){
+ // Maintain reciprocal spouse links, without touching unrelated people.
+ for(const other of new Set([...oldSpouses,...ss])){
+  const r=draft[other];r.links??={};let arr=[...new Set([...(r.links.spouses||[]),...(r.links.spouse?[r.links.spouse]:[])])].filter(x=>x!==id);
+  if(ss.includes(other))arr.push(id);
+  r.links.spouses=arr;r.links.spouse=arr[0]||null;changed.add(other);
+ }
+ // Child relationships are stored only in the child's parent list.
+ for(const child of new Set([...oldChildren,...cc])){
+  const r=draft[child];r.links??={};let arr=(r.links.parents||[]).filter(x=>x&&x!==id);
+  if(cc.includes(child))arr.push(id);
+  if(arr.length>2){$('editorMessage').textContent='У персоны «'+(r.name?.ru||child)+'» уже два других родителя. Сначала измените её родителей.';return}
+  r.links.parents=arr;changed.add(child);
+ }
+ }
+ for(const key of ids){const parentsOf=(draft[key]?.links?.parents||[]).filter(Boolean);
+  if(parentsOf.some(x=>!draft[x]||x===key)||parentsOf.length>2||new Set(parentsOf).size!==parentsOf.length){$('editorMessage').textContent='Недопустимые родители у персоны: '+(draft[key].name?.ru||key);return}
+  if(parentsOf.some(x=>isAncestor(key,x,draft))){$('editorMessage').textContent='Ошибка: родственная связь создаёт замкнутую цепочку предков у «'+(draft[key].name?.ru||key)+'». Изменения отменены.';return}
+ }
+ // Apply explicitly staged union assignments to the child's authoritative parent list.
+ for(const [child,partner] of pendingUnionChildren){
+  if(!draft[child]||!draft[partner]||!ss.includes(partner)||!cc.includes(child)){$('editorMessage').textContent='Семейный союз изменён. Повторите выбор ребёнка.';return}
+  const existing=(draft[child].links?.parents||[]).filter(Boolean);
+  const other=existing.filter(x=>x!==id&&x!==partner);
+  if(other.length&&!confirm('Подтвердите замену родителя у «'+(draft[child].name?.ru||child)+'»: '+other.map(x=>draft[x]?.name?.ru||x).join(', ')+' → '+(draft[partner].name?.ru||partner)))return;
+  draft[child].links??={};draft[child].links.parents=[id,partner];changed.add(child);
+ }
+ for(const key of ids){const p=(draft[key]?.links?.parents||[]).filter(Boolean);if(p.some(x=>!draft[x]||x===key)||p.length>2||p.some(x=>isAncestor(key,x,draft))){$('editorMessage').textContent='Недопустимая родственная связь у «'+(draft[key].name?.ru||key)+'»';return}}
+ const summary=[];
+ for(const key of changed){const before=db[key],after=draft[key];if(JSON.stringify(before)===JSON.stringify(after))continue;
+  summary.push('• '+(after.name?.ru||key)+(key===id?' (редактируемая персона)':' (связанная персона)'));
+ }
+ if(!summary.length&&!creatingPerson){closeEditor();return}if(creatingPerson&&!summary.length)summary.push('• '+next.name.ru+' (новая персона)');
+ if(!confirm('Сохранить изменения в '+summary.length+' записях?\n\n'+summary.join('\n')+'\n\nСтарые связи, снятые в редакторе, будут удалены из соответствующих записей.'))return;
+ // One browser-storage transaction; do not update the visible tree if persistence fails.
+ const newEdits={...personEdits};for(const key of changed)if(creatingPerson&&key===id||JSON.stringify(db[key])!==JSON.stringify(draft[key]))newEdits[key]=draft[key];
+ try{localStorage.setItem(editsKey,JSON.stringify(newEdits))}catch(error){$('editorMessage').textContent='Не удалось сохранить изменения в браузере. Ничего не изменено.';return}
+ personEdits=newEdits;creatingPerson=false;for(const key of changed)db[key]=draft[key];
+ if(surnameOverrides[id]){delete surnameOverrides[id];try{localStorage.setItem(overridesKey,JSON.stringify(surnameOverrides))}catch(e){}}
+ closeEditor();showDirectory();render(true);if(!$('panel').classList.contains('closed'))showDetails();
+}
+function deletePerson(){/* PUBLIC_READONLY_2415 */ return; 
+ if(!editingId)return;const id=editingId,p=db[id];const impacted=ids.filter(x=>x!==id&&(parents(x).includes(id)||spouse(x).includes(id)));
+ if(!confirm('Удалить «'+(p.name?.ru||id)+'»?\nБудут удалены ссылки на эту персону у '+impacted.length+' других людей.\nОперация необратима без резервной копии.'))return;
+ const draft=JSON.parse(JSON.stringify(db));delete draft[id];
+ for(const key of impacted){const l=draft[key].links||{};l.parents=(l.parents||[]).filter(x=>x!==id);if(l.spouse===id)l.spouse=null;if(Array.isArray(l.spouses))l.spouses=l.spouses.filter(x=>x!==id)}
+ const nextEdits={...personEdits,[id]:null};for(const key of impacted)nextEdits[key]=draft[key];
+ try{localStorage.setItem(editsKey,JSON.stringify(nextEdits))}catch(e){$('editorMessage').textContent='Не удалось сохранить удаление. Ничего не изменено.';return}
+ personEdits=nextEdits;delete db[id];ids.splice(ids.indexOf(id),1);for(const key of impacted)db[key]=draft[key];
+ if(center===id)center=db.person_vulf_1898?'person_vulf_1898':ids[0];if(selected===id)selected=center;
+ closeEditor();showDirectory();render(true);
+}
+function resetPerson(){/* PUBLIC_READONLY_2415 */ return; if(!editingId||creatingPerson)return;const id=editingId;if(!confirm('Восстановить исходные данные этой персоны? Все локальные исправления этой записи будут отменены.'))return;
+ db[id]=JSON.parse(JSON.stringify(originalDb[id]));delete personEdits[id];delete surnameOverrides[id];safeSave();try{localStorage.setItem(overridesKey,JSON.stringify(surnameOverrides))}catch(e){}
+ closeEditor();showDirectory();render(true);if(selected===id&&!$('panel').classList.contains('closed'))showDetails();
+}
+function downloadText(filename,text,mime){const blob=new Blob([text],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function exportDatabase(){/* PUBLIC_READONLY_2415 */ return; downloadText('database.js','window.db = '+JSON.stringify(db,null,2)+';\n','text/javascript;charset=utf-8')}
+function exportJson(){/* PUBLIC_READONLY_2415 */ return; downloadText('family-tree-backup-2.8.0-dev.json',JSON.stringify({version:'2.8.0-dev',database:db,personEdits,surnameOverrides},null,2),'application/json;charset=utf-8')}
+function prepareDatabaseFromJson(data) {
+  const content = 'window.db = ' +
+    JSON.stringify(data.database, null, 2) + ';\n';
+
+  downloadText(
+    'database_RESTORED_TEST.js',
+    content,
+    'text/javascript;charset=utf-8'
+  );
+}
+
+function validateBackup(data) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    return 'Неверный формат резервной копии.';
+  }
+
+  if (!data.database || typeof data.database !== 'object' ||
+      Array.isArray(data.database)) {
+    return 'Отсутствует корректный раздел database.';
+  }
+
+  const entries = Object.entries(data.database);
+
+  if (entries.length === 0) {
+    return 'База не содержит персон.';
+  }
+
+  for (const [id, person] of entries) {
+    if (!person || typeof person !== 'object' ||
+        Array.isArray(person) ||
+        !person.name || typeof person.name.ru !== 'string' ||
+        !person.name.ru.trim()) {
+      return 'Некорректная запись персоны: ' + id;
+    }
+  }
+
+  for (const [id, person] of entries) {
+    const links = person.links || {};
+
+    if (links.parents !== undefined) {
+      if (!Array.isArray(links.parents)) {
+        return 'Неверный формат родителей: ' + id;
+      }
+
+      for (const parentId of links.parents) {
+        if (parentId === null || parentId === '') continue;
+        if (parentId === id) {
+          return 'Персона указана собственным родителем: ' + id;
+        }
+        if (!Object.prototype.hasOwnProperty.call(data.database, parentId)) {
+          return 'Родитель отсутствует в базе: ' + parentId;
+        }
+      }
+    }
+
+    if (links.spouse) {
+      if (links.spouse === id) {
+        return 'Персона указана собственным супругом: ' + id;
+      }
+      if (!Object.prototype.hasOwnProperty.call(data.database, links.spouse)) {
+        return 'Супруг отсутствует в базе: ' + links.spouse;
+      }
+    }
+  }
+
+  return null;
+}
+
+$('addPerson').onclick=addPerson;$('editorDelete').onclick=deletePerson;$('editorForm').onsubmit=savePerson;$('editorClose').onclick=closeEditor;$('editorCancel').onclick=closeEditor;$('editorReset').onclick=resetPerson;
+$('editorOverlay').addEventListener('click',e=>{if(e.target===$('editorOverlay'))closeEditor()});
+function showDirectory(){const box=$('directoryItems');box.replaceChildren();const query=$('directorySearch').value.toLowerCase().trim();const sorted=ids.filter(id=>(String(db[id].name?.ru||'')+' '+String(db[id].name?.en||'')).toLowerCase().includes(query)).sort((a,b)=>surnameKey(a).localeCompare(surnameKey(b),lang)||name(a).localeCompare(name(b),lang));for(const id of sorted){const b=document.createElement('button');b.textContent=directoryName(id);b.onclick=()=>{$('directoryPanel').classList.remove('open');center=id;selected=id;collapsed.clear();expanded.clear();render();centerOn(id);choose(id)};
+const row=document.createElement('div');row.className='directory-row';row.append(b);const edit=document.createElement('button');edit.textContent='✎';edit.title=lang==='ru'?'Редактировать всю информацию о персоне':'Edit person details';edit.onclick=()=>editPerson(id);row.append(edit);box.append(row)}$('directoryTitle').textContent=(lang==='ru'?'📋 Фамильный список персон':'📋 Family directory')+' ('+sorted.length+')'}
+$('directory').onclick=()=>{$('directoryPanel').classList.add('open');showDirectory();$('directorySearch').focus()};$('directoryClose').onclick=()=>$('directoryPanel').classList.remove('open');$('directorySearch').oninput=showDirectory;$('exportDatabase').onclick=exportDatabase;$('exportJson').onclick=exportJson;
+$('importJson').onclick = null; /* PUBLIC_READONLY_2416 */
+$('importJsonFile').onchange = async function () { /* PUBLIC_READONLY_2416 */ return; 
+  const file = this.files[0];
+  if (!file) return;
+
+  try {
+    const text = await file.text();
+    const data = JSON.parse(text);
+    const error = validateBackup(data);
+
+    if (error) {
+      alert('Ошибка резервной копии:\n' + error);
+      return;
+    }
+
+    const count = Object.keys(data.database).length;
+
+if (confirm(
+  'Проверка JSON пройдена.\n\n' +
+  'Файл: ' + file.name + '\n' +
+  'Количество персон: ' + count + '\n\n' +
+  'Создать файл database_RESTORED_TEST.js?\n\n' +
+  'Текущая база и данные браузера НЕ изменятся.'
+)) {
+  prepareDatabaseFromJson(data);
+}
+  } catch (error) {
+    alert('Не удалось прочитать JSON:\n' + error.message);
+  } finally {
+    this.value = '';
+  }
+};
+
+$('back').onclick=goHome;
+$('plus').onclick=()=>svg.transition().call(zoom.scaleBy,1.25);$('minus').onclick=()=>svg.transition().call(zoom.scaleBy,.8);$('fit').onclick=fit;$('lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('smagarinsky-language',lang)}catch(e){}document.documentElement.lang=lang;$('directory').textContent=lang==='en'?'📋 Family directory':'📋 Фамильный список персон';if($('directoryPanel').classList.contains('open'))showDirectory();$('search').placeholder=lang==='en'?'Search relatives…':'Поиск родственника…';$('back').textContent=lang==='en'?'↶ Back to tree':'↶ К дереву';document.querySelector('.hint').textContent=lang==='en'?'Three generations · 🌲 expands the next generation':'Три поколения: родители, персона, дети · 🌲 раскрывает следующее поколение';render(true)};const results=$('results');$('search').oninput=e=>{const q=e.target.value.trim().toLowerCase();results.replaceChildren();if(q.length<2){results.style.display='none';return}const found=ids.filter(id=>[db[id].name?.ru,db[id].name?.en].some(x=>String(x||'').toLowerCase().includes(q))).slice(0,30);for(const id of found){const b=document.createElement('button');b.textContent=directoryName(id);b.onclick=()=>{choose(id);results.style.display='none';$('search').value=''};results.append(b)}results.style.display=found.length?'block':'none'};/* PUBLIC_TITLE_I18N_2417_2 */
+function updatePublicTitle(){
+ const en=lang==='en';
+ const heading=document.querySelector('header h1');
+ if(heading){
+  heading.firstChild.nodeValue=en?'🌳 Chronicle of Generations ':'🌳 Летопись поколений ';
+  const small=heading.querySelector('small');
+  if(small)small.textContent=en?'2.8.0 DEV · Test Version':'2.8.0 DEV · тестовая версия';
+ }
+ document.title=en?'Chronicle of Generations — 2.8.0 DEV':'Летопись поколений — 2.8.0 DEV';
+}
+$('lang').addEventListener('change',updatePublicTitle);
+updatePublicTitle();
+const directPersonId=new URLSearchParams(window.location.search).get('person');
+if(directPersonId&&Object.prototype.hasOwnProperty.call(db,directPersonId)&&ids.includes(directPersonId)){
+ center=directPersonId;
+ selected=directPersonId;
+}else if(directPersonId){
+ const notice=document.createElement('div');
+ notice.id='invalid-person-notice';
+ notice.setAttribute('role','alert');
+ notice.style.cssText='position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:100001;width:calc(100% - 32px);max-width:420px;box-sizing:border-box;padding:16px;background:#fff;color:#222;border:1px solid #aaa;border-radius:10px;box-shadow:0 5px 24px rgba(0,0,0,.25);font:16px/1.5 Arial,sans-serif';
+ const message=document.createElement('div');
+ message.textContent=lang==='en'?'Person not found. The main family tree has been opened.':'\u0423\u043a\u0430\u0437\u0430\u043d\u043d\u0430\u044f \u043f\u0435\u0440\u0441\u043e\u043d\u0430 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u0430. \u041e\u0442\u043a\u0440\u044b\u0442\u043e \u0433\u043b\u0430\u0432\u043d\u043e\u0435 \u0434\u0435\u0440\u0435\u0432\u043e.';
+ const close=document.createElement('button');
+ close.type='button';
+ close.textContent=lang==='en'?'Close':'\u0417\u0430\u043a\u0440\u044b\u0442\u044c';
+ close.style.cssText='display:block;margin:12px 0 0 auto;padding:8px 18px;cursor:pointer';
+ close.onclick=()=>notice.remove();
+ notice.append(message,close);
+ document.body.append(notice);
+}
+render();centerOn(center);if(lang==='en'){$('lang').value='en';$('lang').dispatchEvent(new Event('change'))}})();
+</script><script src="mobile-header-menu.js"></script><script src="branch-share-invitation.js"></script>
+</body></html>
