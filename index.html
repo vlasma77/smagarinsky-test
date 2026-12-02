@@ -1200,6 +1200,7 @@ function surnameParts(id){
 }
 function surnameKey(id){return surnameParts(id).surname.toLocaleLowerCase(lang)}
 function directoryName(id){const {surname,rest}=surnameParts(id);return (surname+' '+rest).trim()}
+window.KinshipDirectoryName=directoryName;
 const fields=[
  ['name.ru','Полное имя (русский)','text'],['name.en','Full name (English)','text'],
  ['years','Годы жизни','text'],['gender','Пол','select'],['isDeceased','Умер(ла)','checkbox'],

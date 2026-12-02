@@ -9,8 +9,28 @@ function initAutocomplete(inputId,suggestionsId){
 
   input.dataset.personId="";
 
+  box.style.maxHeight="min(240px,30vh)";
+  box.style.overflowY="auto";
+  box.style.overscrollBehavior="contain";
+
   function clearSuggestions(){
     box.replaceChildren();
+    box.scrollTop=0;
+  }
+
+  function getLang(){
+    return document.getElementById("lang")?.value==="en"
+      ? "en" : "ru";
+  }
+
+  function displayName(person){
+    if(typeof window.KinshipDirectoryName==="function"){
+      return window.KinshipDirectoryName(person.id);
+    }
+
+    return getLang()==="en"
+      ? (person.en || person.ru || person.id)
+      : (person.ru || person.en || person.id);
   }
 
   input.addEventListener("input",function(){
@@ -22,22 +42,32 @@ function initAutocomplete(inputId,suggestionsId){
 
     if(!window.KinshipSearch || !window.db) return;
 
-    const matches=window.KinshipSearch.searchPeople(window.db,query,10);
+    const matches=window.KinshipSearch.searchPeople(
+      window.db,query,Infinity
+    );
+
+    matches.sort((a,b)=>
+      displayName(a).localeCompare(displayName(b),getLang())
+    );
+
+    const fragment=document.createDocumentFragment();
 
     for(const person of matches){
       const item=document.createElement("button");
       item.type="button";
       item.className="kinship-suggestion";
-      item.textContent=(document.getElementById("lang")?.value==="en" ? (person.en || person.ru || person.id) : (person.ru || person.en || person.id));
+      item.textContent=displayName(person);
 
       item.addEventListener("click",function(){
-        input.value=(document.getElementById("lang")?.value==="en" ? (person.en || person.ru || person.id) : (person.ru || person.en || person.id));
+        input.value=displayName(person);
         input.dataset.personId=person.id;
         clearSuggestions();
       });
 
-      box.appendChild(item);
+      fragment.appendChild(item);
     }
+
+    box.appendChild(fragment);
   });
 
   input.addEventListener("keydown",function(event){
