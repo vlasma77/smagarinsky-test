@@ -15,9 +15,397 @@ header #mobileMenu button{width:100%;text-align:left;padding:9px 12px;font-size:
 header #mobileMenu .mobile-zoom-controls{display:flex;gap:6px}
 header #mobileMenu .mobile-zoom-controls button{flex:1;text-align:center}
 header #mobileMenu #status{font-size:12px;padding:4px 6px}
-}@media(max-width:800px){#stage .hint{display:none!important}}@media(max-width:800px){#stage{height:calc(100dvh - 100px);min-height:360px}}</style><style>/* PUBLIC_READONLY_2411 */#addPerson,#exportDatabase,#exportJson,#importJson,#editorOverlay{display:none!important}#directoryItems .directory-row button:last-child:not(:first-child){display:none!important}</style></head><body><header><h1>🌳 Летопись поколений <small>2.8.0 DEV · тестовая версия</small></h1><input id="search" placeholder="Поиск родственника…" aria-label="Поиск"><button id="mobileMenuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu" style="display:none">☰</button><select id="lang"><option value="ru">RU</option><option value="en">EN</option></select><button id="directory">📋 Фамильный список персон</button><button id="kinshipButton" type="button">🔗 Родственные связи</button><button id="back">↶ К дереву</button><button id="plus">＋</button><button id="minus">－</button><button id="fit">⤢</button><span id="status"></span><div id="mobileMenu" hidden></div></header><div id="app" class="panel-closed"><section id="stage"><div id="results"></div><svg id="svg" aria-label="Семейное дерево"></svg><div class="hint">Три поколения: родители, персона, дети · 🌲 раскрывает следующее поколение</div></section><aside id="panel" class="closed"></aside></div><div id="directoryPanel" role="dialog" aria-label="Family directory"><div class="bar"><h2 id="directoryTitle" style="flex:1;margin:0">Фамильный список персон</h2><button id="directoryClose">✕</button></div><input id="directorySearch" placeholder="Фильтр по имени или фамилии" style="margin-bottom:12px"><div class="bar"><button id="addPerson" type="button">＋ Добавить персону</button><button id="exportDatabase">⬇ Скачать обновлённую базу (database.js)</button><button id="exportJson">⬇ Резервная копия JSON</button><button id="importJson" type="button">⬆ Подготовить восстановление JSON</button><input id="importJsonFile" type="file" accept=".json,application/json" hidden></div><div id="directoryItems"></div></div><div id="editorOverlay" role="dialog" aria-modal="true" aria-labelledby="editorTitle"><div id="editor"><div class="bar"><h2 id="editorTitle" style="flex:1;margin:0">Редактирование персоны</h2><button id="editorClose" type="button">✕ Закрыть</button></div><p class="help">Изменения сохраняются в этом браузере. Для переноса на сайт скачайте обновлённую базу database.js. Исходный файл на сайте не изменяется.</p><form id="editorForm"><div id="editorGrid"></div><p id="editorMessage" role="alert"></p><div class="bar"><button type="submit">✓ Сохранить изменения</button><button type="button" id="editorDelete" class="danger">🗑 Удалить персону</button><button type="button" id="editorReset" class="danger">↶ Восстановить исходную запись</button><button type="button" id="editorCancel">Отмена</button></div></form></div></div><div id="kinshipOverlay" role="dialog" aria-modal="true" aria-labelledby="kinshipTitle"><div id="kinshipDialog"><div class="bar"><h2 id="kinshipTitle">Родственные связи</h2><button id="kinshipClose" type="button" title="Закрыть / Close" aria-label="Закрыть / Close">✕</button></div><label for="kinshipPerson1">Первая персона</label><input id="kinshipPerson1" type="text" autocomplete="off" placeholder="Начните вводить имя"><div id="kinshipSuggestions1"></div><label for="kinshipPerson2">Вторая персона</label><input id="kinshipPerson2" type="text" autocomplete="off" placeholder="Начните вводить имя"><div id="kinshipSuggestions2"></div><label for="kinshipMode">Режим поиска</label><select id="kinshipMode"><option value="blood">Только кровное родство</option><option value="all">Все связи, включая браки</option></select><div class="bar"><button id="kinshipFind" type="button">Найти связь</button></div><div id="kinshipResults" aria-live="polite"></div></div></div><script src="database.js"></script><script src="family-union-routing.js"></script><script src="kinship.js"></script><script src="kinship-search.js"></script><script src="kinship-i18n.js"></script><script src="kinship-autocomplete.js"></script><script src="kinship-tree-diagram.js"></script><script src="kinship-results.js"></script><script src="kinship-relationship.js"></script>
+}@media(max-width:800px){#stage .hint{display:none!important}}@media(max-width:800px){#stage{height:calc(100dvh - 100px);min-height:360px}}</style><style>/* PUBLIC_READONLY_2411 */#addPerson,#exportDatabase,#exportJson,#importJson,#editorOverlay{display:none!important}#directoryItems .directory-row button:last-child:not(:first-child){display:none!important}</style><style id="kinship-mobile-viewport-css">
+@media (max-width:800px), (hover:none) and (pointer:coarse) {
+
+    #kinshipOverlay {
+        padding:4px!important;
+        box-sizing:border-box;
+    }
+
+    #kinshipDialog {
+        width:100%!important;
+        max-width:100%!important;
+        max-height:calc(100dvh - 8px)!important;
+        padding:8px!important;
+        padding-top:42px!important;
+        box-sizing:border-box;
+        border-radius:8px!important;
+    }
+
+    #kinshipDialog:has(.kinship-family-host)
+    #kinshipResults {
+        margin-top:8px!important;
+        min-width:0;
+    }
+
+    #kinshipDialog .kinship-family-host {
+        width:100%!important;
+        min-width:0!important;
+        max-width:100%!important;
+        box-sizing:border-box;
+    }
+
+    #kinshipDialog .kinship-family-diagram {
+        width:100%!important;
+        height:70vh!important;
+        height:70dvh!important;
+        max-height:70vh!important;
+        max-height:70dvh!important;
+        min-height:0!important;
+        box-sizing:border-box;
+        overflow:auto!important;
+    }
+
+    #kinshipDialog .kinship-family-options {
+        margin:0!important;
+    }
+
+    #kinshipDialog .kinship-expanded-toggle {
+        padding:0!important;
+    }
+}
+</style>
+<style id="kinship-mobile-vertical-css">
+@media (max-width:800px), (hover:none) and (pointer:coarse) {
+
+    #kinshipDialog {
+        padding-top:8px!important;
+    }
+
+    #kinshipDialog > .bar:first-child {
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        flex-wrap:nowrap;
+        gap:6px;
+        margin:0 0 4px!important;
+        min-height:44px;
+    }
+
+    #kinshipTitle {
+        font-size:18px!important;
+        line-height:1.2!important;
+        margin:0!important;
+        padding:0!important;
+    }
+
+    #kinshipClose {
+        position:static!important;
+        width:44px!important;
+        height:44px!important;
+        min-width:44px!important;
+        flex-shrink:0;
+    }
+
+    #kinshipSearchToggle {
+        margin:0!important;
+    }
+
+    #kinshipSearchToggle[hidden] {
+        display:none!important;
+    }
+
+    #kinshipDialog:has(
+        #kinshipSearchToggle:not([hidden])
+    ):has(.kinship-family-diagram) {
+        display:flex;
+        flex-direction:column;
+        height:calc(100dvh - 8px);
+        overflow:hidden;
+    }
+
+    #kinshipDialog:has(
+        #kinshipSearchToggle:not([hidden])
+    ) #kinshipResults {
+        display:flex;
+        flex-direction:column;
+        flex:1 1 0;
+        min-height:0;
+        margin-top:4px!important;
+        overflow:hidden;
+    }
+
+    #kinshipDialog:has(
+        #kinshipSearchToggle:not([hidden])
+    ) .kinship-family-host {
+        display:flex;
+        flex-direction:column;
+        flex:1 1 0;
+        min-height:0;
+    }
+
+    #kinshipDialog:has(
+        #kinshipSearchToggle:not([hidden])
+    ) .kinship-family-diagram {
+        flex:1 1 0;
+        height:auto!important;
+        max-height:none!important;
+        min-height:0!important;
+    }
+
+    #kinshipDialog .kinship-diagram-toolbar {
+        flex-shrink:0;
+    }
+
+    #kinshipDialog .kinship-family-options {
+        flex-shrink:0;
+        padding:0!important;
+    }
+
+    #kinshipDialog .kinship-family-legend {
+        flex-shrink:0;
+        max-height:25dvh;
+        overflow:auto;
+    }
+}
+</style>
+<style id="mobile-menu-compact-css">
+@media (max-width:800px) {
+
+    header {
+        position:relative;
+        z-index:30;
+    }
+
+    header #mobileMenu[hidden] {
+        display:none!important;
+    }
+
+    header #mobileMenu:not([hidden]) {
+        position:absolute!important;
+        top:100%!important;
+        left:8px!important;
+        right:8px!important;
+        width:auto!important;
+        max-width:420px!important;
+        margin:4px 0 0 auto!important;
+        padding:8px!important;
+        display:flex!important;
+        flex-direction:column!important;
+        gap:6px!important;
+        box-sizing:border-box;
+        max-height:65vh;
+        max-height:65dvh;
+        overflow-y:auto;
+        background:#1a273d;
+        border:1px solid #687b99;
+        border-radius:10px;
+        box-shadow:0 10px 28px #0008;
+        z-index:31;
+    }
+
+    header #mobileMenu > button {
+        width:100%!important;
+        min-height:44px!important;
+        margin:0!important;
+        padding:8px 12px!important;
+        text-align:left!important;
+        font-size:14px!important;
+        line-height:1.3;
+        box-sizing:border-box;
+    }
+
+    header #mobileMenu .mobile-zoom-controls {
+        display:grid!important;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:6px!important;
+        width:100%;
+        margin:0;
+    }
+
+    header #mobileMenu .mobile-zoom-controls button {
+        display:flex!important;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        gap:3px;
+        width:100%!important;
+        min-width:0!important;
+        min-height:54px!important;
+        padding:5px 2px!important;
+        margin:0!important;
+        box-sizing:border-box;
+        text-align:center!important;
+    }
+
+    header #mobileMenu .mobile-zoom-symbol {
+        font-size:22px;
+        line-height:1;
+    }
+
+    header #mobileMenu .mobile-zoom-caption {
+        font-size:11px;
+        line-height:1.2;
+        white-space:normal;
+    }
+
+    header #mobileMenu #status {
+        margin:0!important;
+        padding:4px 2px!important;
+        font-size:12px!important;
+        line-height:1.3;
+    }
+
+    header #mobileMenuToggle {
+        min-width:44px!important;
+        min-height:44px!important;
+    }
+}
+</style>
+<style id="mobile-directory-fix-css">
+@media (max-width:800px) {
+
+    #directoryPanel {
+        inset:4px!important;
+        z-index:35!important;
+        padding:10px!important;
+        border-radius:8px!important;
+        box-sizing:border-box;
+        overflow:hidden!important;
+    }
+
+    #directoryPanel.open {
+        display:flex!important;
+        flex-direction:column;
+    }
+
+    #directoryPanel > .bar:first-child {
+        display:flex;
+        align-items:center;
+        flex-wrap:nowrap;
+        gap:8px;
+        flex-shrink:0;
+        margin-bottom:10px;
+    }
+
+    #directoryTitle {
+        min-width:0;
+        font-size:17px;
+        line-height:1.3;
+        overflow-wrap:anywhere;
+    }
+
+    #directoryClose {
+        display:flex!important;
+        align-items:center;
+        justify-content:center;
+        width:44px!important;
+        min-width:44px!important;
+        height:44px!important;
+        min-height:44px!important;
+        padding:0!important;
+        flex-shrink:0;
+        font-size:22px;
+    }
+
+    #directorySearch {
+        width:100%;
+        min-height:44px;
+        box-sizing:border-box;
+        flex-shrink:0;
+    }
+
+    #directoryPanel > .bar:not(:first-child) {
+        display:none!important;
+    }
+
+    #directoryItems {
+        display:flex!important;
+        flex-direction:column!important;
+        flex-wrap:nowrap!important;
+        columns:auto!important;
+        column-count:auto!important;
+        column-width:auto!important;
+        flex:1 1 0;
+        min-height:0;
+        min-width:0;
+        width:100%;
+        max-width:100%;
+        box-sizing:border-box;
+        overflow-x:hidden!important;
+        overflow-y:auto!important;
+        touch-action:pan-y!important;
+        overscroll-behavior:contain;
+        -webkit-overflow-scrolling:touch;
+    }
+
+    #directoryItems .directory-row {
+        flex:0 0 auto;
+        width:100%;
+        min-width:0;
+        max-width:100%;
+        box-sizing:border-box;
+    }
+
+    #directoryItems .directory-row button:first-child {
+        min-height:44px;
+        white-space:normal;
+        overflow-wrap:anywhere;
+    }
+}
+</style>
+<script id="directory-navigation-fix">
+document.addEventListener("DOMContentLoaded",function(){
+
+ const panel=document.getElementById("directoryPanel");
+ const closeButton=document.getElementById("directoryClose");
+ const search=document.getElementById("directorySearch");
+ const lang=document.getElementById("lang");
+
+ if(!panel||!closeButton)return;
+
+ function closeDirectory(){
+  if(panel.classList.contains("open")){
+   if(panel.contains(document.activeElement)){
+    document.activeElement.blur();
+   }
+   panel.classList.remove("open");
+  }
+ }
+
+ ["kinshipButton","back"].forEach(function(id){
+  document.getElementById(id)?.addEventListener(
+   "click",closeDirectory,true
+  );
+ });
+
+ document.addEventListener("keydown",function(event){
+  if(event.key==="Escape"&&panel.classList.contains("open")){
+   closeDirectory();
+  }
+ });
+
+ function updateCloseLabel(){
+  const label=lang?.value==="en"
+   ?"Close directory"
+   :"\u0417\u0430\u043a\u0440\u044b\u0442\u044c \u0441\u043f\u0438\u0441\u043e\u043a";
+
+  closeButton.setAttribute("aria-label",label);
+  closeButton.setAttribute("title",label);
+ }
+
+ lang?.addEventListener("change",updateCloseLabel);
+ updateCloseLabel();
+
+ const media=window.matchMedia("(max-width:800px)");
+
+ document.getElementById("directory")?.addEventListener(
+  "click",function(){
+   if(media.matches&&document.activeElement===search){
+    search.blur();
+   }
+  }
+ );
+
+});
+</script>
+</head><body><header><h1>🌳 Летопись поколений <small>2.8.0 DEV · тестовая версия</small></h1><input id="search" placeholder="Поиск родственника…" aria-label="Поиск"><button id="mobileMenuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu" style="display:none">☰</button><select id="lang"><option value="ru">RU</option><option value="en">EN</option></select><button id="directory">📋 Фамильный список персон</button><button id="kinshipButton" type="button">🔗 Родственные связи</button><button id="back">↶ К дереву</button><button id="plus">＋</button><button id="minus">－</button><button id="fit">⤢</button><span id="status"></span><div id="mobileMenu" hidden></div></header><div id="app" class="panel-closed"><section id="stage"><div id="results"></div><svg id="svg" aria-label="Семейное дерево"></svg><div class="hint">Три поколения: родители, персона, дети · 🌲 раскрывает следующее поколение</div></section><aside id="panel" class="closed"></aside></div><div id="directoryPanel" role="dialog" aria-label="Family directory"><div class="bar"><h2 id="directoryTitle" style="flex:1;margin:0">Фамильный список персон</h2><button id="directoryClose">✕</button></div><input id="directorySearch" placeholder="Фильтр по имени или фамилии" style="margin-bottom:12px"><div class="bar"><button id="addPerson" type="button">＋ Добавить персону</button><button id="exportDatabase">⬇ Скачать обновлённую базу (database.js)</button><button id="exportJson">⬇ Резервная копия JSON</button><button id="importJson" type="button">⬆ Подготовить восстановление JSON</button><input id="importJsonFile" type="file" accept=".json,application/json" hidden></div><div id="directoryItems"></div></div><div id="editorOverlay" role="dialog" aria-modal="true" aria-labelledby="editorTitle"><div id="editor"><div class="bar"><h2 id="editorTitle" style="flex:1;margin:0">Редактирование персоны</h2><button id="editorClose" type="button">✕ Закрыть</button></div><p class="help">Изменения сохраняются в этом браузере. Для переноса на сайт скачайте обновлённую базу database.js. Исходный файл на сайте не изменяется.</p><form id="editorForm"><div id="editorGrid"></div><p id="editorMessage" role="alert"></p><div class="bar"><button type="submit">✓ Сохранить изменения</button><button type="button" id="editorDelete" class="danger">🗑 Удалить персону</button><button type="button" id="editorReset" class="danger">↶ Восстановить исходную запись</button><button type="button" id="editorCancel">Отмена</button></div></form></div></div><div id="kinshipOverlay" role="dialog" aria-modal="true" aria-labelledby="kinshipTitle"><div id="kinshipDialog"><div class="bar"><h2 id="kinshipTitle">Родственные связи</h2><button id="kinshipClose" type="button" title="Закрыть / Close" aria-label="Закрыть / Close">✕</button></div><label for="kinshipPerson1">Первая персона</label><input id="kinshipPerson1" type="text" autocomplete="off" placeholder="Начните вводить имя"><div id="kinshipSuggestions1"></div><label for="kinshipPerson2">Вторая персона</label><input id="kinshipPerson2" type="text" autocomplete="off" placeholder="Начните вводить имя"><div id="kinshipSuggestions2"></div><label for="kinshipMode">Режим поиска</label><select id="kinshipMode"><option value="blood">Только кровное родство</option><option value="all">Все связи, включая браки</option></select><div class="bar"><button id="kinshipFind" type="button">Найти связь</button></div><div id="kinshipResults" aria-live="polite"></div></div></div><script src="database.js"></script><script src="family-union-routing.js"></script><script src="kinship.js"></script><script src="kinship-search.js"></script><script src="kinship-i18n.js"></script><script src="kinship-autocomplete.js"></script><script src="kinship-tree-diagram.js"></script><script src="kinship-results.js"></script><script src="kinship-relationship.js"></script>
 <script src="kinship-status.js"></script>
-<script src="family-navigation-history.js"></script><script src="kinship-graph.js"></script><script src="kinship-ui.js"></script><script src="documents-index.js"></script><script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script><script>
+<script src="family-navigation-history.js"></script><script src="kinship-graph.js"></script><script src="kinship-family-diagram.js"></script>
+<script src="kinship-mixed-relationship.js"></script>
+<script src="kinship-diagram-controls.js"></script>
+<script src="kinship-ui.js"></script><script src="documents-index.js"></script><script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script><script>
 (()=>{'use strict';const db=window.db||{},docs=window.documentsIndex||{},$=id=>document.getElementById(id);
 // Duplicate consolidation in the VIEW only; original database.js is untouched.
 const alias={'person_feyga_1800':'person_feyga_1794'};

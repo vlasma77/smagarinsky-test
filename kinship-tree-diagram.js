@@ -2039,7 +2039,7 @@
     showRelationshipExplanation(secondId);
     return true;
   }
-  window.KinshipTreeDiagram = { prepare, render };
+  window.KinshipTreeDiagram = { prepare, render, getCardRelationship };
 })();
 
 
